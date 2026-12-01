@@ -83,44 +83,44 @@
             overflow: hidden;
         }
         .device-mockup .seat-2d {
-            width: 16px;
-            height: 16px;
-            border-width: 1.5px;
-            font-size: 5.5px;
+            width: 11px;
+            height: 11px;
+            border-width: 1px;
+            font-size: 4.2px;
         }
 
-        /* 2D Seat Map Dots (With clear seat code labels for first-time users) */
+        /* 2D Seat Map Dots (Compact, high-density seats with crisp code labels) */
         .seat-2d {
             position: absolute;
-            width: 24px;
-            height: 24px;
+            width: 17px;
+            height: 17px;
             border-radius: 50%;
-            border: 2px solid #ffffff;
-            box-shadow: 0 2px 6px rgba(0, 95, 105, 0.32);
+            border: 1.5px solid #ffffff;
+            box-shadow: 0 1.5px 4px rgba(0, 95, 105, 0.3);
             cursor: pointer;
-            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
             transform: translate(-50%, -50%);
             z-index: 15;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 7.5px;
+            font-size: 5.5px;
             font-weight: 800;
             color: #ffffff;
-            letter-spacing: -0.3px;
+            letter-spacing: -0.35px;
             line-height: 1;
             user-select: none;
         }
         @media (max-width: 640px) {
             .seat-2d {
-                width: 20px;
-                height: 20px;
-                font-size: 6.5px;
+                width: 14px;
+                height: 14px;
+                font-size: 4.8px;
             }
         }
         .seat-2d:hover {
-            transform: translate(-50%, -50%) scale(1.38);
-            box-shadow: 0 0 14px rgba(242, 111, 33, 0.78);
+            transform: translate(-50%, -50%) scale(1.55);
+            box-shadow: 0 0 12px rgba(242, 111, 33, 0.85);
             z-index: 30;
         }
         .seat-2d.vacant { background-color: #10b981; }
@@ -531,7 +531,7 @@
                         <div class="px-4 py-2 bg-[#005F69]">
                             <div class="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar text-[10px]">
                                 <button onclick="applyFilter('all')" id="flt-phone-all" class="phone-filter-chip bg-[#F26F21] text-white px-2.5 py-1 rounded-full font-bold whitespace-nowrap shadow-sm">
-                                    Tất cả (32)
+                                    Tất cả (64)
                                 </button>
                                 <button onclick="applyFilter('power')" id="flt-phone-power" class="phone-filter-chip bg-white/15 text-white border border-white/20 px-2.5 py-1 rounded-full font-medium whitespace-nowrap">
                                     Có ổ cắm
@@ -554,33 +554,33 @@
                                 <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#F26F21]"></span> Giữ chỗ (<span id="count-reserved-phone">0</span>)</span>
                             </div>
 
-                            <!-- 2D Canvas Area inside Phone (Hướng nhìn chuẩn từ Cổng vào đi lên như ảnh 3D) -->
+                            <!-- 2D Canvas Area inside Phone (Bỏ vạch đen nội khu, giữ vạch ngoài) -->
                             <div class="flex-1 relative bg-[#F8FAFC] rounded-xl border border-[#005F69]/20 overflow-hidden select-none">
                                 <div class="absolute inset-0 pointer-events-none">
-                                    <!-- TOP-LEFT: Quiet Study (X: 0-56%, Y: 0-47%) -->
-                                    <div class="absolute top-0 left-0 w-[56%] h-[47%] bg-sky-100/85 border-r-2 border-b-2 border-slate-700 p-1">
+                                    <!-- TOP-LEFT: Quiet Study (X: 0-56%, Y: 0-47% — Không vạch đen bên trong) -->
+                                    <div class="absolute top-0 left-0 w-[56%] h-[47%] bg-sky-100/80 p-1">
                                         <div class="flex items-center justify-between">
                                             <span class="text-[6.5px] font-extrabold text-[#005F69] leading-none">KHU TỰ HỌC (QUIET)</span>
-                                            <span class="text-[5.5px] font-bold text-white bg-[#005F69] px-1 py-0.5 rounded leading-none">16 chỗ</span>
+                                            <span class="text-[5.5px] font-bold text-white bg-[#005F69] px-1 py-0.5 rounded leading-none">32 chỗ</span>
                                         </div>
                                         <!-- 4 Wooden Study Desk Pods -->
-                                        <div class="absolute left-[7%] top-[35%] w-[39%] h-[11%] bg-amber-300/80 border border-amber-700/40 rounded-sm"></div>
-                                        <div class="absolute left-[53%] top-[35%] w-[39%] h-[11%] bg-amber-300/80 border border-amber-700/40 rounded-sm"></div>
-                                        <div class="absolute left-[7%] top-[73%] w-[39%] h-[11%] bg-amber-300/80 border border-amber-700/40 rounded-sm"></div>
-                                        <div class="absolute left-[53%] top-[73%] w-[39%] h-[11%] bg-amber-300/80 border border-amber-700/40 rounded-sm"></div>
+                                        <div class="absolute left-[6%] top-[35%] w-[41%] h-[11%] bg-amber-300/80 border border-amber-700/40 rounded-sm"></div>
+                                        <div class="absolute left-[53%] top-[35%] w-[41%] h-[11%] bg-amber-300/80 border border-amber-700/40 rounded-sm"></div>
+                                        <div class="absolute left-[6%] top-[73%] w-[41%] h-[11%] bg-amber-300/80 border border-amber-700/40 rounded-sm"></div>
+                                        <div class="absolute left-[53%] top-[73%] w-[41%] h-[11%] bg-amber-300/80 border border-amber-700/40 rounded-sm"></div>
                                     </div>
 
-                                    <!-- TOP-RIGHT: Mini Auditorium (X: 56-100%, Y: 0-33%) -->
-                                    <div class="absolute top-0 left-[56%] w-[44%] h-[33%] bg-amber-100/85 border-b-2 border-slate-700 p-1">
+                                    <!-- TOP-RIGHT: Mini Auditorium (X: 56-100%, Y: 0-33% — Không vạch đen bên trong) -->
+                                    <div class="absolute top-0 left-[56%] w-[44%] h-[33%] bg-amber-100/80 p-1">
                                         <div class="flex items-center justify-between">
                                             <span class="text-[6px] font-extrabold text-amber-900 leading-none">KHÁN ĐÀI</span>
-                                            <span class="text-[5.5px] font-bold text-amber-800 leading-none">6 chỗ</span>
+                                            <span class="text-[5.5px] font-bold text-amber-800 leading-none">14 chỗ</span>
                                         </div>
-                                        <div class="absolute right-[6%] top-[28%] bottom-[8%] w-[52%] bg-amber-200/85 border border-amber-600/40 rounded-sm"></div>
+                                        <div class="absolute right-[4%] top-[26%] bottom-[6%] w-[56%] bg-amber-200/85 border border-amber-600/40 rounded-sm"></div>
                                     </div>
 
-                                    <!-- MIDDLE-LEFT: Ask-Us-Now Reception (X: 0-56%, Y: 47-68%) -->
-                                    <div class="absolute top-[47%] left-0 w-[56%] h-[21%] bg-rose-100/75 border-r-2 border-b-2 border-slate-800 p-1 flex flex-col justify-between">
+                                    <!-- MIDDLE-LEFT: Ask-Us-Now Reception (X: 0-56%, Y: 47-68% — Không vạch đen nội khu) -->
+                                    <div class="absolute top-[47%] left-0 w-[56%] h-[21%] bg-rose-100/75 p-1 flex flex-col justify-between">
                                         <div class="flex items-center justify-between">
                                             <span class="text-[6.5px] font-extrabold text-rose-700 leading-none">QUẦY THỦ THƯ</span>
                                             <span class="text-[5px] bg-blue-900 text-yellow-300 px-1 py-0.5 rounded font-black leading-none">ASK-US-NOW</span>
@@ -588,20 +588,20 @@
                                         <div class="mx-auto w-[42%] h-[42%] rounded-t-full bg-blue-200/80 border-t-2 border-x-2 border-blue-700/40"></div>
                                     </div>
 
-                                    <!-- CENTER WALKWAY (X: 56-64%, Y: 33-68%) -->
-                                    <div class="absolute top-[33%] left-[56%] w-[8%] h-[35%] bg-slate-100/95 border-r border-b-2 border-slate-800 flex items-center justify-center">
+                                    <!-- CENTER WALKWAY (X: 56-64%, Y: 33-68% — Không vạch đen nội khu) -->
+                                    <div class="absolute top-[33%] left-[56%] w-[8%] h-[35%] bg-slate-100/95 flex items-center justify-center">
                                         <span class="text-[5px] font-extrabold text-slate-500 uppercase [writing-mode:vertical-rl] rotate-180">Lối đi</span>
                                     </div>
 
-                                    <!-- MIDDLE-RIGHT: Khu vực Sofa (X: 64-88%, Y: 33-68%) -->
-                                    <div class="absolute top-[33%] left-[64%] w-[24%] h-[35%] bg-teal-100/85 border-l border-r-2 border-b-2 border-slate-700 p-1">
+                                    <!-- MIDDLE-RIGHT: Khu vực Sofa (X: 64-88%, Y: 33-68% — Không vạch đen bên trong) -->
+                                    <div class="absolute top-[33%] left-[64%] w-[24%] h-[35%] bg-teal-100/80 p-1">
                                         <span class="text-[5.5px] font-extrabold text-[#005F69] leading-tight block">KHU VỰC SOFA</span>
-                                        <span class="text-[5px] font-bold text-teal-800">4 chỗ</span>
+                                        <span class="text-[5px] font-bold text-teal-800">10 chỗ</span>
                                     </div>
-                                    <div class="absolute top-[33%] left-[88%] w-[12%] h-[35%] bg-slate-200/45 border-b-2 border-slate-500"></div>
+                                    <div class="absolute top-[33%] left-[88%] w-[12%] h-[35%] bg-slate-200/40"></div>
 
-                                    <!-- LOWER-LEFT/CENTER: Entrance Hallway with Directional Arrow, Human Symbol & "Lối vào" (X: 0-68%, Y: 68-79%) -->
-                                    <div class="absolute top-[68%] left-0 w-[68%] h-[11%] bg-white border-b-2 border-slate-700 relative">
+                                    <!-- LOWER-LEFT/CENTER: Entrance Hallway with Directional Arrow, Human Symbol & "Lối vào" (X: 0-68%, Y: 68-79% — Giữ nguyên vạch đen ngoài liền mạch) -->
+                                    <div class="absolute top-[68%] left-0 w-[68%] h-[11%] bg-white border-t-2 border-b-2 border-slate-800 relative">
                                         <div class="absolute -top-0.5 left-[41.2%] -translate-x-1/2 w-8 h-1.5 bg-emerald-500 rounded-full"></div>
                                         <span class="absolute left-[50%] top-[6%] text-[6px] font-extrabold text-[#F26F21] uppercase leading-none whitespace-nowrap">Lối vào</span>
                                         <svg class="absolute left-[39%] top-[8%] w-[43%] h-[84%]" viewBox="0 0 120 34" fill="none" preserveAspectRatio="none">
@@ -631,11 +631,11 @@
                                         <span class="text-[5.5px] font-bold text-slate-700">Thang bộ</span>
                                     </div>
 
-                                    <!-- BOTTOM-RIGHT: Meeting Room (X: 68-100%, Y: 68-100%) -->
-                                    <div class="absolute top-[68%] left-[68%] w-[32%] h-[32%] bg-indigo-100/90 border-l-2 border-t-2 border-slate-700 p-1">
+                                    <!-- BOTTOM-RIGHT: Meeting Room (X: 68-100%, Y: 68-100% — Giữ vạch đen bên trái ngăn với Lối vào/Thang máy, bỏ vạch đen phía trên) -->
+                                    <div class="absolute top-[68%] left-[68%] w-[32%] h-[32%] bg-indigo-100/90 border-l-2 border-slate-800 p-1">
                                         <span class="text-[6px] font-extrabold text-indigo-950 leading-none block">PHÒNG HỌP NHÓM</span>
                                         <!-- Round Conference Table -->
-                                        <div class="absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2 w-[36%] aspect-square rounded-full bg-amber-200/90 border border-amber-700/40"></div>
+                                        <div class="absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2 w-[34%] aspect-square rounded-full bg-amber-200/90 border border-amber-700/40"></div>
                                     </div>
                                 </div>
 
@@ -746,7 +746,7 @@
                             <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0 text-xs">
                                 <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mr-1 hidden sm:inline">Bộ lọc:</span>
                                 <button onclick="applyFilter('all')" id="flt-all" class="app-filter-chip bg-[#005F69] text-white px-3.5 py-1.5 rounded-full font-bold whitespace-nowrap shadow-sm transition">
-                                    Tất cả (32)
+                                    Tất cả (64)
                                 </button>
                                 <button onclick="applyFilter('power')" id="flt-power" class="app-filter-chip bg-slate-100 text-[#005F69] hover:bg-[#005F69]/10 border border-slate-200 px-3.5 py-1.5 rounded-full font-semibold whitespace-nowrap transition">
                                     Có ổ cắm
@@ -860,69 +860,68 @@
                             <!-- 2D Canvas Area (Đồng bộ 100% góc nhìn 3D từ Cổng vào đi lên, có hình minh họa bàn ghế trực quan cho người mới) -->
                             <div id="map-area" class="flex-1 relative bg-[#F8FAFC] rounded-xl border-2 border-[#005F69]/25 overflow-hidden select-none shadow-inner aspect-[4/3] min-h-[295px] sm:aspect-auto sm:min-h-[450px]">
                                 
-                                <!-- Zones Background Blueprint + Furniture Schematics -->
+                                <!-- Zones Background Blueprint + Furniture Schematics (Bỏ hết vạch đen bên trong khu thư viện, giữ lại vạch đen bên ngoài) -->
                                 <div class="absolute inset-0 pointer-events-none">
-                                    <!-- 1. TOP-LEFT: QUIET STUDY ZONE (X: 0-56%, Y: 0-47%) -->
-                                    <div class="absolute top-0 left-0 w-[56%] h-[47%] bg-sky-50/95 border-r-2 border-b-2 border-slate-700 px-2 sm:px-2.5 py-1.5">
-                                        <!-- Left Wall & Bottom Bookshelf Indicators -->
-                                        <div class="absolute left-0 top-7 bottom-1 w-1.5 bg-amber-700/70 rounded-r"></div>
-                                        <div class="absolute left-2 right-2 bottom-0 h-1.5 bg-blue-900/75 rounded-t"></div>
+                                    <!-- 1. TOP-LEFT: QUIET STUDY ZONE (X: 0-56%, Y: 0-47% — Không vạch đen bên trong) -->
+                                    <div class="absolute top-0 left-0 w-[56%] h-[47%] bg-sky-50/95 px-2 sm:px-2.5 py-1.5">
+                                        <!-- Left Wall Oak Bookshelf Strip -->
+                                        <div class="absolute left-0 top-7 bottom-1 w-1.5 bg-amber-700/65 rounded-r"></div>
                                         <!-- Zone Header -->
                                         <div class="flex items-center justify-between gap-1 relative z-10">
                                             <div>
                                                 <span class="text-[9px] sm:text-xs font-extrabold text-[#005F69] tracking-wide leading-none block">KHU TỰ HỌC YÊN TĨNH</span>
-                                                <span class="text-[7.5px] sm:text-[9px] font-semibold text-sky-700 leading-none">Quiet Study · Ký hiệu Q01–Q16</span>
+                                                <span class="text-[7.5px] sm:text-[9px] font-semibold text-sky-700 leading-none">Quiet Study · Ký hiệu Q01–Q32</span>
                                             </div>
                                             <span class="bg-[#005F69] text-white px-1.5 sm:px-2 py-0.5 rounded-full text-[7px] sm:text-[9px] font-bold shadow-sm leading-none whitespace-nowrap">100% Ổ cắm</span>
                                         </div>
                                         <!-- 4 Wooden Study Table Pods with Center Divider Line -->
-                                        <div class="absolute left-[7%] top-[34%] w-[39%] h-[12%] bg-amber-200/90 border border-amber-700/45 rounded-md shadow-sm flex items-center justify-center">
-                                            <div class="w-[88%] h-[1.5px] bg-slate-500/70"></div>
+                                        <div class="absolute left-[6%] top-[34%] w-[41%] h-[12%] bg-amber-200/90 border border-amber-700/40 rounded-md shadow-sm flex items-center justify-center">
+                                            <div class="w-[90%] h-[1.5px] bg-slate-500/60"></div>
                                             <span class="absolute text-[6.5px] sm:text-[7px] font-extrabold text-amber-900/75 bg-amber-100/90 px-1 rounded">Bàn 3</span>
                                         </div>
-                                        <div class="absolute left-[53%] top-[34%] w-[39%] h-[12%] bg-amber-200/90 border border-amber-700/45 rounded-md shadow-sm flex items-center justify-center">
-                                            <div class="w-[88%] h-[1.5px] bg-slate-500/70"></div>
+                                        <div class="absolute left-[53%] top-[34%] w-[41%] h-[12%] bg-amber-200/90 border border-amber-700/40 rounded-md shadow-sm flex items-center justify-center">
+                                            <div class="w-[90%] h-[1.5px] bg-slate-500/60"></div>
                                             <span class="absolute text-[6.5px] sm:text-[7px] font-extrabold text-amber-900/75 bg-amber-100/90 px-1 rounded">Bàn 4</span>
                                         </div>
-                                        <div class="absolute left-[7%] top-[72%] w-[39%] h-[12%] bg-amber-200/90 border border-amber-700/45 rounded-md shadow-sm flex items-center justify-center">
-                                            <div class="w-[88%] h-[1.5px] bg-slate-500/70"></div>
+                                        <div class="absolute left-[6%] top-[72%] w-[41%] h-[12%] bg-amber-200/90 border border-amber-700/40 rounded-md shadow-sm flex items-center justify-center">
+                                            <div class="w-[90%] h-[1.5px] bg-slate-500/60"></div>
                                             <span class="absolute text-[6.5px] sm:text-[7px] font-extrabold text-amber-900/75 bg-amber-100/90 px-1 rounded">Bàn 1</span>
                                         </div>
-                                        <div class="absolute left-[53%] top-[72%] w-[39%] h-[12%] bg-amber-200/90 border border-amber-700/45 rounded-md shadow-sm flex items-center justify-center">
-                                            <div class="w-[88%] h-[1.5px] bg-slate-500/70"></div>
+                                        <div class="absolute left-[53%] top-[72%] w-[41%] h-[12%] bg-amber-200/90 border border-amber-700/40 rounded-md shadow-sm flex items-center justify-center">
+                                            <div class="w-[90%] h-[1.5px] bg-slate-500/60"></div>
                                             <span class="absolute text-[6.5px] sm:text-[7px] font-extrabold text-amber-900/75 bg-amber-100/90 px-1 rounded">Bàn 2</span>
                                         </div>
                                     </div>
 
-                                    <!-- 2. TOP-RIGHT: MINI AUDITORIUM (X: 56-100%, Y: 0-33%) -->
-                                    <div class="absolute top-0 left-[56%] w-[44%] h-[33%] bg-amber-50/90 border-b-2 border-slate-700 px-2 sm:px-2.5 py-1.5">
+                                    <!-- 2. TOP-RIGHT: MINI AUDITORIUM (X: 56-100%, Y: 0-33% — Không vạch đen bên trong) -->
+                                    <div class="absolute top-0 left-[56%] w-[44%] h-[33%] bg-amber-50/90 px-2 sm:px-2.5 py-1.5">
                                         <!-- Top Green Wall Strip -->
                                         <div class="absolute top-0 left-[12%] w-[26%] h-1.5 bg-emerald-600/80 rounded-b"></div>
                                         <!-- Zone Header -->
                                         <div class="flex items-center justify-between gap-1 relative z-10">
                                             <div>
                                                 <span class="text-[9px] sm:text-[11px] font-extrabold text-amber-900 leading-none block">KHÁN ĐÀI</span>
-                                                <span class="text-[7.5px] sm:text-[8px] font-semibold text-amber-700 leading-none">Mini Auditorium · A01–A06</span>
+                                                <span class="text-[7.5px] sm:text-[8px] font-semibold text-amber-700 leading-none">Mini Auditorium · A01–A14</span>
                                             </div>
-                                            <span class="bg-amber-600 text-white px-1.5 py-0.5 rounded-full text-[7px] sm:text-[8px] font-bold leading-none whitespace-nowrap">6 chỗ</span>
+                                            <span class="bg-amber-600 text-white px-1.5 py-0.5 rounded-full text-[7px] sm:text-[8px] font-bold leading-none whitespace-nowrap">14 chỗ</span>
                                         </div>
-                                        <!-- Left Sub-Area: 2 Decorative Tables -->
-                                        <div class="absolute left-[5%] top-[36%] w-[21%] h-[18%] bg-amber-200/75 border border-amber-600/40 rounded-sm flex items-center justify-center">
-                                            <span class="text-[6px] sm:text-[6.5px] font-bold text-amber-900/70">Bàn</span>
+                                        <!-- Left Sub-Area: 2 Tables with seats A11-A14 -->
+                                        <div class="absolute left-[5%] top-[38%] w-[21%] h-[16%] bg-amber-200/80 border border-amber-600/40 rounded-sm flex items-center justify-center">
+                                            <span class="text-[6px] sm:text-[6.5px] font-bold text-amber-900/75">Bàn</span>
                                         </div>
-                                        <div class="absolute left-[5%] top-[62%] w-[21%] h-[18%] bg-amber-200/75 border border-amber-600/40 rounded-sm flex items-center justify-center">
-                                            <span class="text-[6px] sm:text-[6.5px] font-bold text-amber-900/70">Bàn</span>
+                                        <div class="absolute left-[5%] top-[66%] w-[21%] h-[16%] bg-amber-200/80 border border-amber-600/40 rounded-sm flex items-center justify-center">
+                                            <span class="text-[6px] sm:text-[6.5px] font-bold text-amber-900/75">Bàn</span>
                                         </div>
-                                        <!-- Right Sub-Area: Stepped Wooden Bleachers -->
-                                        <div class="absolute right-[3%] top-[28%] bottom-[7%] w-[58%] bg-amber-200/70 border border-amber-700/35 rounded-md flex overflow-hidden">
+                                        <!-- Right Sub-Area: Stepped Wooden Bleachers (10 seats A01-A10) -->
+                                        <div class="absolute right-[3%] top-[26%] bottom-[6%] w-[58%] bg-amber-200/70 border border-amber-700/35 rounded-md flex overflow-hidden">
                                             <div class="flex-1 border-r border-amber-600/25 bg-amber-100/60"></div>
                                             <div class="flex-1 border-r border-amber-600/25 bg-amber-200/60"></div>
                                             <div class="w-2.5 bg-emerald-700/30 border-l border-amber-700/25"></div>
                                         </div>
                                     </div>
 
-                                    <!-- 3. MIDDLE-LEFT: ASK-US-NOW RECEPTION & SMART LIBRARY (X: 0-56%, Y: 47-68%) -->
-                                    <div class="absolute top-[47%] left-0 w-[56%] h-[21%] bg-rose-50/85 border-r-2 border-b-2 border-slate-800 px-2 sm:px-3 py-1.5 flex flex-col justify-between">
+                                    <!-- 3. MIDDLE-LEFT: ASK-US-NOW RECEPTION & SMART LIBRARY (X: 0-56%, Y: 47-68% — Không vạch đen nội khu) -->
+                                    <div class="absolute top-[47%] left-0 w-[56%] h-[21%] bg-rose-50/85 px-2 sm:px-3 py-1.5 flex flex-col justify-between">
                                         <div class="flex justify-between items-center gap-1">
                                             <div>
                                                 <span class="text-[9px] sm:text-xs font-extrabold text-rose-800 tracking-wide block leading-none">QUẦY THỦ THƯ (ASK-US-NOW)</span>
@@ -940,39 +939,34 @@
                                         </div>
                                     </div>
 
-                                    <!-- 4. CENTER WALKWAY CORRIDOR (X: 56-64%, Y: 33-68%) — Có vạch đen ngăn cách dưới đáy -->
-                                    <div class="absolute top-[33%] left-[56%] w-[8%] h-[35%] bg-slate-100/95 border-r border-b-2 border-slate-800 flex items-center justify-center">
+                                    <!-- 4. CENTER WALKWAY CORRIDOR (X: 56-64%, Y: 33-68% — Không vạch đen nội khu) -->
+                                    <div class="absolute top-[33%] left-[56%] w-[8%] h-[35%] bg-slate-100/90 flex items-center justify-center">
                                         <div class="border-l border-dashed border-slate-400 h-[80%] absolute"></div>
                                         <span class="relative bg-slate-100 px-0.5 py-1 text-[7px] sm:text-[8px] font-extrabold text-slate-500 uppercase tracking-wider [writing-mode:vertical-rl] rotate-180">Lối đi chung &updownarrow;</span>
                                     </div>
 
-                                    <!-- 5. MIDDLE-RIGHT: KHU VỰC SOFA (X: 64-88%, Y: 33-68%) -->
-                                    <div class="absolute top-[33%] left-[64%] w-[24%] h-[35%] bg-teal-50/90 border-l-2 border-r-2 border-b-2 border-slate-800 px-1.5 sm:px-2 py-1.5 flex flex-col justify-between">
+                                    <!-- 5. MIDDLE-RIGHT: KHU VỰC SOFA (X: 64-88%, Y: 33-68% — Không vạch đen bên trong) -->
+                                    <div class="absolute top-[33%] left-[64%] w-[24%] h-[35%] bg-teal-50/90 px-1.5 sm:px-2 py-1.5 flex flex-col justify-between">
                                         <!-- Top Green Planter Strip -->
                                         <div class="absolute top-0 left-0 right-0 h-1.5 bg-emerald-600/75"></div>
                                         <div class="mt-0.5">
                                             <span class="text-[8.5px] sm:text-[10px] font-extrabold text-[#005F69] leading-tight block">KHU VỰC SOFA</span>
-                                            <span class="text-[7px] sm:text-[7.5px] font-semibold text-teal-700 leading-none block">S01–S04 · 4 chỗ</span>
+                                            <span class="text-[7px] sm:text-[7.5px] font-semibold text-teal-700 leading-none block">S01–S10 · 10 chỗ</span>
                                         </div>
-                                        <!-- Sofa Island Footprints -->
-                                        <div class="absolute left-[14%] top-[33%] w-[30%] h-[21%] bg-slate-700/15 border border-slate-500/30 rounded"></div>
-                                        <div class="absolute right-[14%] top-[33%] w-[30%] h-[21%] bg-slate-700/15 border border-slate-500/30 rounded"></div>
-                                        <div class="absolute left-[14%] top-[66%] w-[30%] h-[21%] bg-slate-700/15 border border-slate-500/30 rounded"></div>
-                                        <div class="absolute right-[14%] top-[66%] w-[30%] h-[21%] bg-slate-700/15 border border-slate-500/30 rounded"></div>
-                                        <!-- Bottom Beanbag Cushion Row -->
-                                        <div class="flex justify-around items-center px-1 pb-0.5 opacity-80">
-                                            <span class="w-2.5 h-2 rounded-full bg-sky-400"></span>
-                                            <span class="w-2.5 h-2 rounded-full bg-amber-400"></span>
-                                            <span class="w-2.5 h-2 rounded-full bg-sky-400"></span>
-                                            <span class="w-2.5 h-2 rounded-full bg-sky-400"></span>
-                                        </div>
+                                        <!-- Sofa Island Footprints (3 rows x 2 cols for S01-S06) -->
+                                        <div class="absolute left-[10%] top-[27%] w-[34%] h-[15%] bg-slate-700/12 border border-slate-500/25 rounded"></div>
+                                        <div class="absolute right-[10%] top-[27%] w-[34%] h-[15%] bg-slate-700/12 border border-slate-500/25 rounded"></div>
+                                        <div class="absolute left-[10%] top-[48%] w-[34%] h-[15%] bg-slate-700/12 border border-slate-500/25 rounded"></div>
+                                        <div class="absolute right-[10%] top-[48%] w-[34%] h-[15%] bg-slate-700/12 border border-slate-500/25 rounded"></div>
+                                        <div class="absolute left-[10%] top-[69%] w-[34%] h-[15%] bg-slate-700/12 border border-slate-500/25 rounded"></div>
+                                        <div class="absolute right-[10%] top-[69%] w-[34%] h-[15%] bg-slate-700/12 border border-slate-500/25 rounded"></div>
                                     </div>
 
-                                    <!-- Exterior Glass Recess (X: 88-100%, Y: 33-68% — Trống sạch, không ghi chữ) -->
-                                    <div class="absolute top-[33%] left-[88%] w-[12%] h-[35%] bg-slate-200/40 border-b-2 border-slate-500"></div>
+                                    <!-- Exterior Glass Recess (X: 88-100%, Y: 33-68% — Trống sạch, không vạch đen đáy) -->
+                                    <div class="absolute top-[33%] left-[88%] w-[12%] h-[35%] bg-slate-200/35"></div>
 
-                                    <!-- 6. LOWER-LEFT/CENTER: ENTRANCE CORRIDOR WITH DIRECTIONAL ARROW, "LỐI VÀO" LABEL & HUMAN SYMBOL (X: 0-68%, Y: 68-79%) -->
-                                    <div class="absolute top-[68%] left-0 w-[68%] h-[11%] bg-white border-b-2 border-slate-700 relative">
+                                    <!-- 6. LOWER-LEFT/CENTER: ENTRANCE CORRIDOR WITH DIRECTIONAL ARROW, "LỐI VÀO" LABEL & HUMAN SYMBOL (X: 0-68%, Y: 68-79% — Giữ nguyên vạch đen ngoài liền mạch) -->
+                                    <div class="absolute top-[68%] left-0 w-[68%] h-[11%] bg-white border-t-2 border-b-2 border-slate-800 relative">
                                         <!-- Green Entrance Doorway aligned directly below Quầy trực -->
                                         <div class="absolute -top-1 left-[41.2%] -translate-x-1/2 w-12 h-2 bg-emerald-500 rounded-full shadow-sm"></div>
                                         <!-- "Lối vào" label neatly positioned above arrow shaft -->
@@ -991,7 +985,7 @@
                                         </div>
                                     </div>
 
-                                    <!-- 7. BOTTOM-LEFT: TECH BLOCK & TOILET (X: 0-54%, Y: 79-100%) -->
+                                    <!-- 7. BOTTOM-LEFT: TECH BLOCK & TOILET (X: 0-54%, Y: 79-100% — Giữ nguyên vạch đen ngoài) -->
                                     <div class="absolute top-[79%] left-0 w-[26%] h-[21%] bg-slate-600/85 border-r-2 border-slate-700 p-2 flex flex-col justify-center items-center text-center">
                                         <span class="text-[8.5px] sm:text-[10px] font-extrabold text-white block leading-tight">KHU KỸ THUẬT</span>
                                     </div>
@@ -999,7 +993,7 @@
                                         <span class="text-[9px] sm:text-[11px] font-extrabold text-slate-700 block leading-tight">NHÀ VỆ SINH</span>
                                     </div>
 
-                                    <!-- 8. BOTTOM-CENTER-RIGHT: ELEVATOR & STAIRS (X: 54-68%, Y: 79-100%) -->
+                                    <!-- 8. BOTTOM-CENTER-RIGHT: ELEVATOR & STAIRS (X: 54-68%, Y: 79-100% — Giữ nguyên vạch đen ngoài) -->
                                     <div class="absolute top-[79%] left-[54%] w-[14%] h-[10.5%] bg-sky-100 border-r-2 border-b border-slate-600 px-1 flex items-center justify-center text-center">
                                         <span class="text-[8px] sm:text-[10px] font-extrabold text-sky-900 leading-tight">Thang máy</span>
                                     </div>
@@ -1007,14 +1001,14 @@
                                         <span class="text-[8px] sm:text-[10px] font-extrabold text-slate-700 leading-tight">Thang bộ</span>
                                     </div>
 
-                                    <!-- 9. BOTTOM-RIGHT: MEETING ROOM (X: 68-100%, Y: 68-100%) -->
-                                    <div class="absolute top-[68%] left-[68%] w-[32%] h-[32%] bg-indigo-50/95 border-l-2 border-t-2 border-slate-700 px-2 sm:px-2.5 py-1.5">
+                                    <!-- 9. BOTTOM-RIGHT: MEETING ROOM (X: 68-100%, Y: 68-100% — Giữ vạch đen bên trái ngăn với bên ngoài, bỏ vạch đen trên) -->
+                                    <div class="absolute top-[68%] left-[68%] w-[32%] h-[32%] bg-indigo-50/95 border-l-2 border-slate-800 px-2 sm:px-2.5 py-1.5">
                                         <div class="relative z-10">
                                             <span class="text-[9px] sm:text-[11px] font-extrabold text-indigo-950 leading-none block">PHÒNG HỌP NHÓM</span>
-                                            <span class="text-[7.5px] sm:text-[8px] font-semibold text-indigo-700 leading-none">M01–M06 · 6 chỗ</span>
+                                            <span class="text-[7.5px] sm:text-[8px] font-semibold text-indigo-700 leading-none">M01–M08 · 8 chỗ</span>
                                         </div>
                                         <!-- Round Conference Table Schematic -->
-                                        <div class="absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2 w-[34%] aspect-square rounded-full bg-amber-200/90 border-2 border-amber-700/40 shadow-sm flex items-center justify-center">
+                                        <div class="absolute left-1/2 top-[56%] -translate-x-1/2 -translate-y-1/2 w-[32%] aspect-square rounded-full bg-amber-200/90 border-2 border-amber-700/40 shadow-sm flex items-center justify-center">
                                             <span class="text-[6.5px] sm:text-[7px] font-extrabold text-amber-900/80 text-center leading-tight">Bàn<br>tròn</span>
                                         </div>
                                     </div>
@@ -1029,28 +1023,28 @@
                                 <button type="button" onclick="focusZone2D('Quiet Study')" class="text-left p-2 rounded-xl bg-sky-50 hover:bg-sky-100/80 border border-sky-200 transition">
                                     <div class="flex items-center justify-between">
                                         <span class="font-extrabold text-[#005F69]">Khu Tự Học</span>
-                                        <span id="zone-vac-quiet" class="text-[10px] font-extrabold text-emerald-700 bg-white px-1.5 py-0.5 rounded-md border border-emerald-200">0/16</span>
+                                        <span id="zone-vac-quiet" class="text-[10px] font-extrabold text-emerald-700 bg-white px-1.5 py-0.5 rounded-md border border-emerald-200">0/32</span>
                                     </div>
                                     <p class="text-[10px] text-slate-600 mt-0.5">Mã Q · Yên tĩnh, có ổ cắm</p>
                                 </button>
                                 <button type="button" onclick="focusZone2D('Mini Auditorium')" class="text-left p-2 rounded-xl bg-amber-50 hover:bg-amber-100/80 border border-amber-200 transition">
                                     <div class="flex items-center justify-between">
                                         <span class="font-extrabold text-amber-900">Khán Đài</span>
-                                        <span id="zone-vac-auditorium" class="text-[10px] font-extrabold text-emerald-700 bg-white px-1.5 py-0.5 rounded-md border border-emerald-200">0/6</span>
+                                        <span id="zone-vac-auditorium" class="text-[10px] font-extrabold text-emerald-700 bg-white px-1.5 py-0.5 rounded-md border border-emerald-200">0/14</span>
                                     </div>
-                                    <p class="text-[10px] text-slate-600 mt-0.5">Mã A · Bậc thang tự do</p>
+                                    <p class="text-[10px] text-slate-600 mt-0.5">Mã A · Bậc thang &amp; bàn</p>
                                 </button>
                                 <button type="button" onclick="focusZone2D('Conversational Sofa')" class="text-left p-2 rounded-xl bg-teal-50 hover:bg-teal-100/80 border border-teal-200 transition">
                                     <div class="flex items-center justify-between">
                                         <span class="font-extrabold text-[#005F69]">Khu vực Sofa</span>
-                                        <span id="zone-vac-sofa" class="text-[10px] font-extrabold text-emerald-700 bg-white px-1.5 py-0.5 rounded-md border border-emerald-200">0/4</span>
+                                        <span id="zone-vac-sofa" class="text-[10px] font-extrabold text-emerald-700 bg-white px-1.5 py-0.5 rounded-md border border-emerald-200">0/10</span>
                                     </div>
                                     <p class="text-[10px] text-slate-600 mt-0.5">Mã S · Sofa</p>
                                 </button>
                                 <button type="button" onclick="focusZone2D('Meeting Room')" class="text-left p-2 rounded-xl bg-indigo-50 hover:bg-indigo-100/80 border border-indigo-200 transition">
                                     <div class="flex items-center justify-between">
                                         <span class="font-extrabold text-indigo-900">Phòng Họp Nhóm</span>
-                                        <span id="zone-vac-meeting" class="text-[10px] font-extrabold text-emerald-700 bg-white px-1.5 py-0.5 rounded-md border border-emerald-200">0/6</span>
+                                        <span id="zone-vac-meeting" class="text-[10px] font-extrabold text-emerald-700 bg-white px-1.5 py-0.5 rounded-md border border-emerald-200">0/8</span>
                                     </div>
                                     <p class="text-[10px] text-slate-600 mt-0.5">Mã M · Bàn tròn, có ổ cắm</p>
                                 </button>
@@ -1221,11 +1215,11 @@
                         <div class="flex flex-wrap items-center gap-2">
                             <input id="admin-search-seat" oninput="renderAdminSeatsTable()" type="text" placeholder="Tìm theo mã ghế, khu vực..." class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#005F69] w-56">
                             <select id="admin-filter-zone" onchange="renderAdminSeatsTable()" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-xs text-slate-700 font-semibold focus:outline-none">
-                                <option value="all">Tất cả khu vực</option>
-                                <option value="Quiet Study">Quiet Study (16)</option>
-                                <option value="Meeting Room">Meeting Room (6)</option>
-                                <option value="Conversational Sofa">Conversational Sofa (4)</option>
-                                <option value="Mini Auditorium">Mini Auditorium (6)</option>
+                                <option value="all">Tất cả khu vực (64)</option>
+                                <option value="Quiet Study">Quiet Study (32)</option>
+                                <option value="Meeting Room">Meeting Room (8)</option>
+                                <option value="Conversational Sofa">Conversational Sofa (10)</option>
+                                <option value="Mini Auditorium">Mini Auditorium (14)</option>
                             </select>
                             <select id="admin-filter-status" onchange="renderAdminSeatsTable()" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-xs text-slate-700 font-semibold focus:outline-none">
                                 <option value="all">Tất cả trạng thái</option>
@@ -1818,53 +1812,87 @@
             }
         };
 
-        // 2. SEAT DATABASE (32 Seats in Level 6 Architectural Plan - NTP-B1.603)
+        // 2. SEAT DATABASE (64 High-Density Seats in Level 6 Architectural Plan - NTP-B1.603)
         // 2D mapX / mapY match the exact top-down 3D orientation (Entrance/Elevator at Bottom -> Quiet Study & Auditorium at Top).
         const SEATS = [
-            // --- Meeting Room 603 (Bottom-Right Indigo Floor, Round Conference Table, X: -20 to -7.2, Z: -14 to -5.8) ---
-            { id: 'M-01', zone: 'Meeting Room', type: 'Ghế xoay phòng họp', power: true, noiseDb: 48, x: -14.8, z: -11.8, mapX: 88.5, mapY: 92.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
-            { id: 'M-02', zone: 'Meeting Room', type: 'Ghế xoay phòng họp', power: true, noiseDb: 48, x: -11.8, z: -11.8, mapX: 79.5, mapY: 92.5, status: 'occupied', mesh: null, uiEl: null, user: 'SV-04 [Họp nhóm]', duration: 42 },
-            { id: 'M-03', zone: 'Meeting Room', type: 'Ghế xoay phòng họp', power: true, noiseDb: 48, x: -10.3, z: -9.8, mapX: 75.0, mapY: 85.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
-            { id: 'M-04', zone: 'Meeting Room', type: 'Ghế xoay phòng họp', power: true, noiseDb: 48, x: -11.8, z: -7.8, mapX: 79.5, mapY: 78.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
-            { id: 'M-05', zone: 'Meeting Room', type: 'Ghế xoay phòng họp', power: true, noiseDb: 48, x: -14.8, z: -7.8, mapX: 88.5, mapY: 78.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
-            { id: 'M-06', zone: 'Meeting Room', type: 'Ghế xoay phòng họp', power: true, noiseDb: 48, x: -16.3, z: -9.8, mapX: 93.0, mapY: 85.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            // --- Meeting Room (Bottom-Right Indigo Floor, Round Conference Table — 8 seats M-01..M-08) ---
+            { id: 'M-01', zone: 'Meeting Room', type: 'Ghế xoay phòng họp', power: true, noiseDb: 48, x: -14.9, z: -11.4, mapX: 90.0, mapY: 91.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'M-02', zone: 'Meeting Room', type: 'Ghế xoay phòng họp', power: true, noiseDb: 48, x: -11.7, z: -11.4, mapX: 78.0, mapY: 91.5, status: 'occupied', mesh: null, uiEl: null, user: 'SV-04 [Họp nhóm]', duration: 42 },
+            { id: 'M-03', zone: 'Meeting Room', type: 'Ghế xoay phòng họp', power: true, noiseDb: 48, x: -10.5, z: -9.8, mapX: 75.0, mapY: 85.8, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'M-04', zone: 'Meeting Room', type: 'Ghế xoay phòng họp', power: true, noiseDb: 48, x: -11.7, z: -8.2, mapX: 78.0, mapY: 80.0, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'M-05', zone: 'Meeting Room', type: 'Ghế xoay phòng họp', power: true, noiseDb: 48, x: -13.3, z: -7.3, mapX: 84.0, mapY: 77.6, status: 'occupied', mesh: null, uiEl: null, user: 'SV-21 [Họp nhóm]', duration: 35 },
+            { id: 'M-06', zone: 'Meeting Room', type: 'Ghế xoay phòng họp', power: true, noiseDb: 48, x: -14.9, z: -8.2, mapX: 90.0, mapY: 80.0, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'M-07', zone: 'Meeting Room', type: 'Ghế xoay phòng họp', power: true, noiseDb: 48, x: -16.1, z: -9.8, mapX: 93.0, mapY: 85.8, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'M-08', zone: 'Meeting Room', type: 'Ghế xoay phòng họp', power: true, noiseDb: 48, x: -13.3, z: -12.3, mapX: 84.0, mapY: 94.0, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
 
-            // --- Conversational Sofa (Middle-Right Teal Floor, X: -14.4 to -5.6, Z: -5.6 to 4.5) ---
-            { id: 'S-01', zone: 'Conversational Sofa', type: 'Sofa & Đôn thảo luận', power: false, noiseDb: 52, x: -12.0, z: -2.0, mapX: 81.5, mapY: 58.0, status: 'occupied', mesh: null, uiEl: null, user: 'SV-11 [Thảo luận Sofa]', duration: 28 },
-            { id: 'S-02', zone: 'Conversational Sofa', type: 'Sofa & Đôn thảo luận', power: false, noiseDb: 52, x: -12.0, z: 1.5, mapX: 81.5, mapY: 46.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
-            { id: 'S-03', zone: 'Conversational Sofa', type: 'Sofa & Đôn thảo luận', power: false, noiseDb: 52, x: -8.2, z: -2.0, mapX: 70.5, mapY: 58.0, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
-            { id: 'S-04', zone: 'Conversational Sofa', type: 'Sofa & Đôn thảo luận', power: false, noiseDb: 52, x: -8.2, z: 1.5, mapX: 70.5, mapY: 46.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            // --- Khu vực Sofa (Middle-Right Teal Floor — 10 seats: 6 Sofa S-01..S-06 + 4 Beanbag S-07..S-10) ---
+            { id: 'S-01', zone: 'Conversational Sofa', type: 'Sofa thảo luận', power: false, noiseDb: 52, x: -12.0, z: -2.2, mapX: 81.5, mapY: 59.5, status: 'occupied', mesh: null, uiEl: null, user: 'SV-11 [Sofa]', duration: 28 },
+            { id: 'S-02', zone: 'Conversational Sofa', type: 'Sofa thảo luận', power: false, noiseDb: 52, x: -12.0, z: 0.0, mapX: 81.5, mapY: 52.0, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'S-03', zone: 'Conversational Sofa', type: 'Sofa thảo luận', power: false, noiseDb: 52, x: -12.0, z: 2.2, mapX: 81.5, mapY: 44.8, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'S-04', zone: 'Conversational Sofa', type: 'Sofa thảo luận', power: false, noiseDb: 52, x: -8.2, z: -2.2, mapX: 70.5, mapY: 59.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'S-05', zone: 'Conversational Sofa', type: 'Sofa thảo luận', power: false, noiseDb: 52, x: -8.2, z: 0.0, mapX: 70.5, mapY: 52.0, status: 'occupied', mesh: null, uiEl: null, user: 'SV-22 [Sofa]', duration: 19 },
+            { id: 'S-06', zone: 'Conversational Sofa', type: 'Sofa thảo luận', power: false, noiseDb: 52, x: -8.2, z: 2.2, mapX: 70.5, mapY: 44.8, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'S-07', zone: 'Conversational Sofa', type: 'Ghế lười Beanbag', power: false, noiseDb: 50, x: -8.2, z: -4.5, mapX: 67.5, mapY: 65.2, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'S-08', zone: 'Conversational Sofa', type: 'Ghế lười Beanbag', power: false, noiseDb: 50, x: -9.9, z: -4.5, mapX: 73.2, mapY: 65.2, status: 'occupied', mesh: null, uiEl: null, user: 'SV-23 [Beanbag]', duration: 40 },
+            { id: 'S-09', zone: 'Conversational Sofa', type: 'Ghế lười Beanbag', power: false, noiseDb: 50, x: -11.6, z: -4.5, mapX: 78.8, mapY: 65.2, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'S-10', zone: 'Conversational Sofa', type: 'Ghế lười Beanbag', power: false, noiseDb: 50, x: -13.2, z: -4.5, mapX: 84.5, mapY: 65.2, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
 
-            // --- Mini Auditorium & Reading Area (Top-Right Oak Floor, Stepped Tribune along Right Wall) ---
-            { id: 'A-01', zone: 'Mini Auditorium', type: 'Khán đài gỗ bậc thang', power: false, noiseDb: 42, x: -14.8, z: 6.3, mapX: 78.0, mapY: 27.0, status: 'occupied', mesh: null, uiEl: null, user: 'SV-19 [Đọc sách]', duration: 55 },
-            { id: 'A-02', zone: 'Mini Auditorium', type: 'Khán đài gỗ bậc thang', power: false, noiseDb: 42, x: -14.8, z: 8.75, mapX: 78.0, mapY: 20.0, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
-            { id: 'A-03', zone: 'Mini Auditorium', type: 'Khán đài gỗ bậc thang', power: false, noiseDb: 42, x: -14.8, z: 11.2, mapX: 78.0, mapY: 13.0, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
-            { id: 'A-04', zone: 'Mini Auditorium', type: 'Khán đài gỗ bậc thang', power: false, noiseDb: 42, x: -16.8, z: 6.3, mapX: 89.0, mapY: 27.0, status: 'occupied', mesh: null, uiEl: null, user: 'SV-20 [Đọc sách]', duration: 32 },
-            { id: 'A-05', zone: 'Mini Auditorium', type: 'Khán đài gỗ bậc thang', power: false, noiseDb: 42, x: -16.8, z: 8.75, mapX: 89.0, mapY: 20.0, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
-            { id: 'A-06', zone: 'Mini Auditorium', type: 'Khán đài gỗ bậc thang', power: false, noiseDb: 42, x: -16.8, z: 11.2, mapX: 89.0, mapY: 13.0, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            // --- Khán Đài (Top-Right — 14 seats: 10 Stepped Bleachers A-01..A-10 + 4 Group Table seats A-11..A-14) ---
+            { id: 'A-01', zone: 'Mini Auditorium', type: 'Khán đài bậc thang', power: false, noiseDb: 42, x: -14.8, z: 6.0, mapX: 78.0, mapY: 28.0, status: 'occupied', mesh: null, uiEl: null, user: 'SV-19 [Khán đài]', duration: 55 },
+            { id: 'A-02', zone: 'Mini Auditorium', type: 'Khán đài bậc thang', power: false, noiseDb: 42, x: -14.8, z: 7.4, mapX: 78.0, mapY: 23.8, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'A-03', zone: 'Mini Auditorium', type: 'Khán đài bậc thang', power: false, noiseDb: 42, x: -14.8, z: 8.8, mapX: 78.0, mapY: 19.6, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'A-04', zone: 'Mini Auditorium', type: 'Khán đài bậc thang', power: false, noiseDb: 42, x: -14.8, z: 10.2, mapX: 78.0, mapY: 15.4, status: 'occupied', mesh: null, uiEl: null, user: 'SV-24 [Khán đài]', duration: 25 },
+            { id: 'A-05', zone: 'Mini Auditorium', type: 'Khán đài bậc thang', power: false, noiseDb: 42, x: -14.8, z: 11.6, mapX: 78.0, mapY: 11.2, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'A-06', zone: 'Mini Auditorium', type: 'Khán đài bậc thang', power: false, noiseDb: 42, x: -16.8, z: 6.0, mapX: 89.0, mapY: 28.0, status: 'occupied', mesh: null, uiEl: null, user: 'SV-20 [Khán đài]', duration: 32 },
+            { id: 'A-07', zone: 'Mini Auditorium', type: 'Khán đài bậc thang', power: false, noiseDb: 42, x: -16.8, z: 7.4, mapX: 89.0, mapY: 23.8, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'A-08', zone: 'Mini Auditorium', type: 'Khán đài bậc thang', power: false, noiseDb: 42, x: -16.8, z: 8.8, mapX: 89.0, mapY: 19.6, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'A-09', zone: 'Mini Auditorium', type: 'Khán đài bậc thang', power: false, noiseDb: 42, x: -16.8, z: 10.2, mapX: 89.0, mapY: 15.4, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'A-10', zone: 'Mini Auditorium', type: 'Khán đài bậc thang', power: false, noiseDb: 42, x: -16.8, z: 11.6, mapX: 89.0, mapY: 11.2, status: 'occupied', mesh: null, uiEl: null, user: 'SV-25 [Khán đài]', duration: 48 },
+            { id: 'A-11', zone: 'Mini Auditorium', type: 'Bàn học nhóm', power: true, noiseDb: 44, x: -5.9, z: 11.3, mapX: 60.4, mapY: 11.0, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'A-12', zone: 'Mini Auditorium', type: 'Bàn học nhóm', power: true, noiseDb: 44, x: -7.3, z: 11.3, mapX: 65.4, mapY: 11.0, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'A-13', zone: 'Mini Auditorium', type: 'Bàn học nhóm', power: true, noiseDb: 44, x: -5.9, z: 5.9, mapX: 60.4, mapY: 29.0, status: 'occupied', mesh: null, uiEl: null, user: 'SV-26 [Bàn nhóm]', duration: 30 },
+            { id: 'A-14', zone: 'Mini Auditorium', type: 'Bàn học nhóm', power: true, noiseDb: 44, x: -7.3, z: 5.9, mapX: 65.4, mapY: 29.0, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
 
-            // --- Quiet Study Zone (Top-Left Blue Carpet Floor, 4 Hexagonal Wooden Study Table Pods) ---
-            // Lower-Right Pod (Bàn 2) & Lower-Left Pod (Bàn 1)
-            { id: 'Q-01', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 34, x: 1.0, z: 2.8, mapX: 46.5, mapY: 42.5, status: 'occupied', mesh: null, uiEl: null, user: 'SV-02 [Quiet Study]', duration: 75 },
-            { id: 'Q-02', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 34, x: 4.6, z: 2.8, mapX: 36.5, mapY: 42.5, status: 'occupied', mesh: null, uiEl: null, user: 'SV-03 [Quiet Study]', duration: 60 },
-            { id: 'Q-03', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 34, x: 10.4, z: 2.8, mapX: 20.5, mapY: 42.5, status: 'occupied', mesh: null, uiEl: null, user: 'SV-08 [Laptop]', duration: 110 },
-            { id: 'Q-04', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 34, x: 14.0, z: 2.8, mapX: 10.5, mapY: 42.5, status: 'reserved', mesh: null, uiEl: null, user: 'SV-01 (Giữ chỗ 15p)', duration: 3 },
-            
-            { id: 'Q-05', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 34, x: 1.0, z: 5.4, mapX: 46.5, mapY: 31.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
-            { id: 'Q-06', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 34, x: 4.6, z: 5.4, mapX: 36.5, mapY: 31.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
-            { id: 'Q-07', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 34, x: 10.4, z: 5.4, mapX: 20.5, mapY: 31.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
-            { id: 'Q-08', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 34, x: 14.0, z: 5.4, mapX: 10.5, mapY: 31.5, status: 'occupied', mesh: null, uiEl: null, user: 'SV-15 [Ôn thi]', duration: 88 },
+            // --- Quiet Study Zone (Top-Left Blue Carpet — 32 High-Density Seats: 4 Pods x 8 Seats Q-01..Q-32) ---
+            // Pod 2 (Bàn 2, Lower-Right Pod, cx=2.8, cz=4.1) — Bottom row (z=2.8) & Top row (z=5.4)
+            { id: 'Q-01', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 34, x: 0.3, z: 2.8, mapX: 49.0, mapY: 42.5, status: 'occupied', mesh: null, uiEl: null, user: 'SV-02 [Quiet Study]', duration: 75 },
+            { id: 'Q-02', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 34, x: 2.0, z: 2.8, mapX: 43.8, mapY: 42.5, status: 'occupied', mesh: null, uiEl: null, user: 'SV-03 [Quiet Study]', duration: 60 },
+            { id: 'Q-03', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 34, x: 3.6, z: 2.8, mapX: 38.6, mapY: 42.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'Q-04', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 34, x: 5.3, z: 2.8, mapX: 33.4, mapY: 42.5, status: 'occupied', mesh: null, uiEl: null, user: 'SV-27 [Quiet Study]', duration: 50 },
+            { id: 'Q-05', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 34, x: 0.3, z: 5.4, mapX: 49.0, mapY: 31.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'Q-06', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 34, x: 2.0, z: 5.4, mapX: 43.8, mapY: 31.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'Q-07', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 34, x: 3.6, z: 5.4, mapX: 38.6, mapY: 31.5, status: 'occupied', mesh: null, uiEl: null, user: 'SV-28 [Laptop]', duration: 44 },
+            { id: 'Q-08', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 34, x: 5.3, z: 5.4, mapX: 33.4, mapY: 31.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
 
-            // Upper-Right Pod (Bàn 4) & Upper-Left Pod (Bàn 3)
-            { id: 'Q-09', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 32, x: 1.0, z: 8.2, mapX: 46.5, mapY: 24.5, status: 'occupied', mesh: null, uiEl: null, user: 'SV-07 [Quiet Study]', duration: 94 },
-            { id: 'Q-10', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 32, x: 4.6, z: 8.2, mapX: 36.5, mapY: 24.5, status: 'occupied', mesh: null, uiEl: null, user: 'SV-09 [Quiet Study]', duration: 40 },
-            { id: 'Q-11', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 32, x: 10.4, z: 8.2, mapX: 20.5, mapY: 24.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
-            { id: 'Q-12', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 32, x: 14.0, z: 8.2, mapX: 10.5, mapY: 24.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            // Pod 1 (Bàn 1, Lower-Left Pod, cx=12.2, cz=4.1) — Bottom row (z=2.8) & Top row (z=5.4)
+            { id: 'Q-09', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 34, x: 9.7, z: 2.8, mapX: 22.8, mapY: 42.5, status: 'occupied', mesh: null, uiEl: null, user: 'SV-08 [Laptop]', duration: 110 },
+            { id: 'Q-10', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 34, x: 11.4, z: 2.8, mapX: 17.6, mapY: 42.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'Q-11', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 34, x: 13.0, z: 2.8, mapX: 12.4, mapY: 42.5, status: 'occupied', mesh: null, uiEl: null, user: 'SV-29 [Ôn thi]', duration: 64 },
+            { id: 'Q-12', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 34, x: 14.7, z: 2.8, mapX: 7.2, mapY: 42.5, status: 'reserved', mesh: null, uiEl: null, user: 'SV-01 (Giữ chỗ 15p)', duration: 3 },
+            { id: 'Q-13', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 34, x: 9.7, z: 5.4, mapX: 22.8, mapY: 31.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'Q-14', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 34, x: 11.4, z: 5.4, mapX: 17.6, mapY: 31.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'Q-15', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 34, x: 13.0, z: 5.4, mapX: 12.4, mapY: 31.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'Q-16', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 34, x: 14.7, z: 5.4, mapX: 7.2, mapY: 31.5, status: 'occupied', mesh: null, uiEl: null, user: 'SV-15 [Ôn thi]', duration: 88 },
 
-            { id: 'Q-13', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 32, x: 1.0, z: 10.8, mapX: 46.5, mapY: 13.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
-            { id: 'Q-14', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 32, x: 4.6, z: 10.8, mapX: 36.5, mapY: 13.5, status: 'occupied', mesh: null, uiEl: null, user: 'SV-16 [Tự học]', duration: 30 },
-            { id: 'Q-15', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 32, x: 10.4, z: 10.8, mapX: 20.5, mapY: 13.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
-            { id: 'Q-16', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 32, x: 14.0, z: 10.8, mapX: 10.5, mapY: 13.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 }
+            // Pod 4 (Bàn 4, Upper-Right Pod, cx=2.8, cz=9.5) — Bottom row (z=8.2) & Top row (z=10.8)
+            { id: 'Q-17', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 32, x: 0.3, z: 8.2, mapX: 49.0, mapY: 24.5, status: 'occupied', mesh: null, uiEl: null, user: 'SV-07 [Quiet Study]', duration: 94 },
+            { id: 'Q-18', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 32, x: 2.0, z: 8.2, mapX: 43.8, mapY: 24.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'Q-19', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 32, x: 3.6, z: 8.2, mapX: 38.6, mapY: 24.5, status: 'occupied', mesh: null, uiEl: null, user: 'SV-09 [Quiet Study]', duration: 40 },
+            { id: 'Q-20', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 32, x: 5.3, z: 8.2, mapX: 33.4, mapY: 24.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'Q-21', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 32, x: 0.3, z: 10.8, mapX: 49.0, mapY: 13.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'Q-22', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 32, x: 2.0, z: 10.8, mapX: 43.8, mapY: 13.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'Q-23', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 32, x: 3.6, z: 10.8, mapX: 38.6, mapY: 13.5, status: 'occupied', mesh: null, uiEl: null, user: 'SV-16 [Tự học]', duration: 30 },
+            { id: 'Q-24', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 32, x: 5.3, z: 10.8, mapX: 33.4, mapY: 13.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+
+            // Pod 3 (Bàn 3, Upper-Left Pod, cx=12.2, cz=9.5) — Bottom row (z=8.2) & Top row (z=10.8)
+            { id: 'Q-25', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 32, x: 9.7, z: 8.2, mapX: 22.8, mapY: 24.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'Q-26', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 32, x: 11.4, z: 8.2, mapX: 17.6, mapY: 24.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'Q-27', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 32, x: 13.0, z: 8.2, mapX: 12.4, mapY: 24.5, status: 'occupied', mesh: null, uiEl: null, user: 'SV-30 [Tự học]', duration: 52 },
+            { id: 'Q-28', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 32, x: 14.7, z: 8.2, mapX: 7.2, mapY: 24.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'Q-29', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 32, x: 9.7, z: 10.8, mapX: 22.8, mapY: 13.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'Q-30', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 32, x: 11.4, z: 10.8, mapX: 17.6, mapY: 13.5, status: 'occupied', mesh: null, uiEl: null, user: 'SV-31 [Laptop]', duration: 22 },
+            { id: 'Q-31', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 32, x: 13.0, z: 10.8, mapX: 12.4, mapY: 13.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 },
+            { id: 'Q-32', zone: 'Quiet Study', type: 'Bàn cụm vách ngăn + Ghế vàng', power: true, noiseDb: 32, x: 14.7, z: 10.8, mapX: 7.2, mapY: 13.5, status: 'vacant', mesh: null, uiEl: null, user: null, duration: 0 }
         ];
 
         // 3. USAGE SESSIONS LOG DATABASE (For Admin Dashboard)
@@ -3127,7 +3155,7 @@
                 const group = new THREE.Group();
                 let baseY = 0.2;
                 if (seat.zone === 'Mini Auditorium') {
-                    baseY = seat.x < -15.5 ? 1.00 : 0.45; // Elevated on Tier 2 or Tier 1 of stepped tribune
+                    baseY = seat.x < -15.5 ? 1.00 : (seat.x < -12.0 ? 0.45 : 0.2); // Elevated on Tier 2 / Tier 1, floor level for tables
                 }
                 group.position.set(seat.x, baseY, seat.z);
 
@@ -3137,20 +3165,20 @@
                 else if (seat.status === 'reserved') mat = mats.seatReserved;
                 else if (seat.status === 'warning') mat = mats.seatWarning;
 
-                // Seat Cushion Mesh
-                const geo = new THREE.BoxGeometry(0.75, 0.16, 0.75);
+                // Seat Cushion Mesh (Trimmed cleanly for higher seat density)
+                const geo = new THREE.BoxGeometry(0.62, 0.16, 0.62);
                 const mesh = new THREE.Mesh(geo, mat);
                 mesh.position.y = 0.18;
                 mesh.castShadow = true;
                 group.add(mesh);
 
-                // For Quiet Study (Yellow-Orange Curved Backrest) & Meeting Room (White Molded Shell Backrest - Video 00:18-00:19!)
+                // For Quiet Study (Yellow-Orange Curved Backrest) & Meeting Room (White Molded Shell Backrest)
                 if (seat.zone === 'Quiet Study' || seat.zone === 'Meeting Room') {
                     const isNorthRow = (seat.z < 4.1) || (seat.z > 6.5 && seat.z < 9.5);
-                    const backZ = seat.zone === 'Quiet Study' ? (isNorthRow ? -0.34 : 0.34) : (seat.z < -9.8 ? -0.32 : 0.32);
+                    const backZ = seat.zone === 'Quiet Study' ? (isNorthRow ? -0.28 : 0.28) : (seat.z < -9.8 ? -0.28 : 0.28);
                     const backMat = seat.zone === 'Meeting Room' ? mats.chairWhite : mats.chairYellow;
-                    const backrest = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.52, 0.09), backMat);
-                    backrest.position.set(0, 0.48, backZ);
+                    const backrest = new THREE.Mesh(new THREE.BoxGeometry(0.60, 0.48, 0.08), backMat);
+                    backrest.position.set(0, 0.46, backZ);
                     backrest.castShadow = true;
                     group.add(backrest);
 
@@ -3351,22 +3379,20 @@
             // 3. Player Character: YOU (SV-01) at Entrance Hallway
             playerCharacter = createCharacterVoxel('YOU (SV-01)', '[Sảnh vào] Đang di chuyển', 0x06b6d4, true, { x: 5.2, z: -6.8 }, false);
 
-            // 4. Students in Meeting Room & Conversational Sofa
-            bindSeatCharacter('M-02', createCharacterVoxel('SV-04', '[Họp nhóm]', 0xa855f7, false, { x: -11.8, z: -11.8 }, true));
-            bindSeatCharacter('S-01', createCharacterVoxel('SV-11', '[Thảo luận Sofa]', 0x10b981, false, { x: -12.0, z: -2.0 }, true));
-
-            // 5. Students in Mini Auditorium (Sitting on West stepped tribune, facing East +X along blue arrow)
-            bindSeatCharacter('A-01', createCharacterVoxel('SV-19', '[Đọc sách]', 0xeab308, false, { x: -14.8, z: 6.3 }, true));
-            bindSeatCharacter('A-04', createCharacterVoxel('SV-20', '[Đọc sách]', 0xeab308, false, { x: -16.8, z: 6.3 }, true));
-
-            // 6. Students in Quiet Study (Seated at the 4 Wooden Study Pods)
-            bindSeatCharacter('Q-01', createCharacterVoxel('SV-02', '[Quiet Study]', 0x0284c7, false, { x: 1.0, z: 2.8 }, true));
-            bindSeatCharacter('Q-02', createCharacterVoxel('SV-03', '[Quiet Study]', 0x0284c7, false, { x: 4.6, z: 2.8 }, true));
-            bindSeatCharacter('Q-03', createCharacterVoxel('SV-08', '[Laptop]', 0x0284c7, false, { x: 10.4, z: 2.8 }, true));
-            bindSeatCharacter('Q-08', createCharacterVoxel('SV-15', '[Ôn thi]', 0x0284c7, false, { x: 14.0, z: 5.4 }, true));
-            bindSeatCharacter('Q-09', createCharacterVoxel('SV-07', '[Quiet Study]', 0x0284c7, false, { x: 1.0, z: 8.2 }, true));
-            bindSeatCharacter('Q-10', createCharacterVoxel('SV-09', '[Quiet Study]', 0x0284c7, false, { x: 4.6, z: 8.2 }, true));
-            bindSeatCharacter('Q-14', createCharacterVoxel('SV-16', '[Tự học]', 0x0284c7, false, { x: 4.6, z: 10.8 }, true));
+            // 4. Automatically spawn 3D student characters for every initially occupied seat
+            const zoneColors = {
+                'Meeting Room': 0xa855f7,
+                'Conversational Sofa': 0x10b981,
+                'Mini Auditorium': 0xeab308,
+                'Quiet Study': 0x0284c7
+            };
+            SEATS.filter(s => s.status === 'occupied').forEach(seat => {
+                const labelParts = String(seat.user || seat.id).split(' ');
+                const svId = labelParts[0] || seat.id;
+                const roleTag = labelParts.slice(1).join(' ') || `[${seat.zone}]`;
+                const colorHex = zoneColors[seat.zone] || 0x0284c7;
+                bindSeatCharacter(seat.id, createCharacterVoxel(svId, roleTag, colorHex, false, { x: seat.x, z: seat.z }, true));
+            });
         }
 
         // --- 5. SYNCHRONIZED APP 2D MAP INITIALIZATION ---
@@ -4163,15 +4189,15 @@
             if (elKpiFrac) elKpiFrac.innerText = `${occupiedCount} / ${SEATS.length} chỗ`;
             if (elKpiWarn) elKpiWarn.innerText = warningCount;
 
-            // Update per-zone vacant counters in Beginner Zone Directory
+            // Update per-zone vacant counters in Beginner Zone Directory (64 total seats)
             const zQuiet = document.getElementById('zone-vac-quiet');
             const zAud = document.getElementById('zone-vac-auditorium');
             const zSofa = document.getElementById('zone-vac-sofa');
             const zMeet = document.getElementById('zone-vac-meeting');
-            if (zQuiet) zQuiet.innerText = `${SEATS.filter(s => s.zone === 'Quiet Study' && s.status === 'vacant').length}/16`;
-            if (zAud) zAud.innerText = `${SEATS.filter(s => s.zone === 'Mini Auditorium' && s.status === 'vacant').length}/6`;
-            if (zSofa) zSofa.innerText = `${SEATS.filter(s => s.zone === 'Conversational Sofa' && s.status === 'vacant').length}/4`;
-            if (zMeet) zMeet.innerText = `${SEATS.filter(s => s.zone === 'Meeting Room' && s.status === 'vacant').length}/6`;
+            if (zQuiet) zQuiet.innerText = `${SEATS.filter(s => s.zone === 'Quiet Study' && s.status === 'vacant').length}/32`;
+            if (zAud) zAud.innerText = `${SEATS.filter(s => s.zone === 'Mini Auditorium' && s.status === 'vacant').length}/14`;
+            if (zSofa) zSofa.innerText = `${SEATS.filter(s => s.zone === 'Conversational Sofa' && s.status === 'vacant').length}/10`;
+            if (zMeet) zMeet.innerText = `${SEATS.filter(s => s.zone === 'Meeting Room' && s.status === 'vacant').length}/8`;
         }
 
         // --- 6. SIMULATION LOGIC: AI SKELETAL AUTONOMY ---
@@ -4267,7 +4293,7 @@
             updateKPIs();
             renderAdminSeatsTable();
             showToast('Đã giải phóng toàn bộ chỗ ngồi và xóa tất cả mô hình sinh viên 3D.');
-            logLiveEvent('[ADMIN] Toàn bộ 32 ghế và mô hình 3D sinh viên đã được giải phóng thành công.');
+            logLiveEvent('[ADMIN] Toàn bộ 64 ghế và mô hình 3D sinh viên đã được giải phóng thành công.');
         }
 
         // Set AI Mode Explicitly (Used to enforce AI OFF for Students and restore for Admin)
@@ -4778,7 +4804,7 @@
                 data: {
                     labels: ['Quiet Study', 'Meeting Room', 'Conversational Sofa', 'Mini Auditorium'],
                     datasets: [{
-                        data: [16, 6, 4, 6],
+                        data: [32, 8, 10, 14],
                         backgroundColor: ['#005F69', '#F26F21', '#0a9396', '#fb8500'],
                         borderWidth: 0
                     }]
