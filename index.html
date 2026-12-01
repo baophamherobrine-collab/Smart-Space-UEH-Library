@@ -600,12 +600,18 @@
                                     </div>
                                     <div class="absolute top-[33%] left-[88%] w-[12%] h-[35%] bg-slate-200/45 border-b-2 border-slate-500"></div>
 
-                                    <!-- LOWER-LEFT/CENTER: Entrance Hallway with Directional Arrow pointing into Quầy Thủ Thư (X: 0-68%, Y: 68-79%) -->
+                                    <!-- LOWER-LEFT/CENTER: Entrance Hallway with Directional Arrow, Human Symbol & "Lối vào" (X: 0-68%, Y: 68-79%) -->
                                     <div class="absolute top-[68%] left-0 w-[68%] h-[11%] bg-white border-b-2 border-slate-700 relative">
                                         <div class="absolute -top-0.5 left-[41.2%] -translate-x-1/2 w-8 h-1.5 bg-emerald-500 rounded-full"></div>
-                                        <svg class="absolute left-[41.2%] top-0.5 bottom-0.5 w-[44%] h-[88%]" viewBox="0 0 120 34" fill="none" preserveAspectRatio="none">
-                                            <path d="M108 25 H18 Q8 25 8 15 V5" stroke="#F26F21" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                            <path d="M2 12 L8 4 L14 12" stroke="#F26F21" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <span class="absolute left-[50%] top-[6%] text-[6px] font-extrabold text-[#F26F21] uppercase leading-none whitespace-nowrap">Lối vào</span>
+                                        <svg class="absolute left-[39%] top-[8%] w-[43%] h-[84%]" viewBox="0 0 120 34" fill="none" preserveAspectRatio="none">
+                                            <path d="M110 26 H18 Q8 26 8 16 V6" stroke="#F26F21" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M2 13 L8 4 L14 13" stroke="#F26F21" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                        <!-- Human Symbol at Arrow Start -->
+                                        <svg class="absolute left-[84%] top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#005F69]" viewBox="0 0 24 24" fill="currentColor">
+                                            <circle cx="12" cy="5" r="2.5"/>
+                                            <path d="M13.5 9h-3c-1.1 0-2 .9-2 2v4.5h1.8V21h3.4v-5.5h1.8V11c0-1.1-.9-2-2-2z"/>
                                         </svg>
                                     </div>
 
@@ -892,8 +898,6 @@
                                     <div class="absolute top-0 left-[56%] w-[44%] h-[33%] bg-amber-50/90 border-b-2 border-slate-700 px-2 sm:px-2.5 py-1.5">
                                         <!-- Top Green Wall Strip -->
                                         <div class="absolute top-0 left-[12%] w-[26%] h-1.5 bg-emerald-600/80 rounded-b"></div>
-                                        <!-- Red Phone Booth Indicator (Đặt ở khoảng trống giữa bàn nhóm và bậc khán đài, không đè lên chữ) -->
-                                        <div class="absolute top-[48%] left-[29.5%] w-3 h-3 sm:w-3.5 sm:h-3.5 bg-red-600/90 rounded-sm border border-white shadow-sm" title="Bốt nghe điện thoại"></div>
                                         <!-- Zone Header -->
                                         <div class="flex items-center justify-between gap-1 relative z-10">
                                             <div>
@@ -902,12 +906,12 @@
                                             </div>
                                             <span class="bg-amber-600 text-white px-1.5 py-0.5 rounded-full text-[7px] sm:text-[8px] font-bold leading-none whitespace-nowrap">6 chỗ</span>
                                         </div>
-                                        <!-- Left Sub-Area: 2 Decorative Group Tables -->
+                                        <!-- Left Sub-Area: 2 Decorative Tables -->
                                         <div class="absolute left-[5%] top-[36%] w-[21%] h-[18%] bg-amber-200/75 border border-amber-600/40 rounded-sm flex items-center justify-center">
-                                            <span class="text-[6px] sm:text-[6.5px] font-bold text-amber-900/70">Nhóm</span>
+                                            <span class="text-[6px] sm:text-[6.5px] font-bold text-amber-900/70">Bàn</span>
                                         </div>
                                         <div class="absolute left-[5%] top-[62%] w-[21%] h-[18%] bg-amber-200/75 border border-amber-600/40 rounded-sm flex items-center justify-center">
-                                            <span class="text-[6px] sm:text-[6.5px] font-bold text-amber-900/70">Nhóm</span>
+                                            <span class="text-[6px] sm:text-[6.5px] font-bold text-amber-900/70">Bàn</span>
                                         </div>
                                         <!-- Right Sub-Area: Stepped Wooden Bleachers -->
                                         <div class="absolute right-[3%] top-[28%] bottom-[7%] w-[58%] bg-amber-200/70 border border-amber-700/35 rounded-md flex overflow-hidden">
@@ -967,15 +971,24 @@
                                     <!-- Exterior Glass Recess (X: 88-100%, Y: 33-68% — Trống sạch, không ghi chữ) -->
                                     <div class="absolute top-[33%] left-[88%] w-[12%] h-[35%] bg-slate-200/40 border-b-2 border-slate-500"></div>
 
-                                    <!-- 6. LOWER-LEFT/CENTER: ENTRANCE CORRIDOR WITH DIRECTIONAL ARROW INTO QUẦY THỦ THƯ (X: 0-68%, Y: 68-79%) -->
+                                    <!-- 6. LOWER-LEFT/CENTER: ENTRANCE CORRIDOR WITH DIRECTIONAL ARROW, "LỐI VÀO" LABEL & HUMAN SYMBOL (X: 0-68%, Y: 68-79%) -->
                                     <div class="absolute top-[68%] left-0 w-[68%] h-[11%] bg-white border-b-2 border-slate-700 relative">
-                                        <!-- Green Entrance Doorway aligned directly below Quầy trực (center of 56% = 28% mapX => 41.2% of 68% corridor) -->
+                                        <!-- Green Entrance Doorway aligned directly below Quầy trực -->
                                         <div class="absolute -top-1 left-[41.2%] -translate-x-1/2 w-12 h-2 bg-emerald-500 rounded-full shadow-sm"></div>
+                                        <!-- "Lối vào" label neatly positioned above arrow shaft -->
+                                        <span class="absolute left-[53%] top-[10%] text-[8.5px] sm:text-[10px] font-extrabold text-[#F26F21] uppercase tracking-wide leading-none whitespace-nowrap">Lối vào</span>
                                         <!-- Directional Entry Arrow curving from Elevator hallway straight UP into Quầy Thủ Thư -->
-                                        <svg class="absolute left-[38.5%] top-[6%] w-[48%] h-[88%]" viewBox="0 0 180 40" fill="none" preserveAspectRatio="none">
-                                            <path d="M166 28 H22 Q10 28 10 16 V7" stroke="#F26F21" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <svg class="absolute left-[38.5%] top-[8%] w-[45%] h-[84%]" viewBox="0 0 180 40" fill="none" preserveAspectRatio="none">
+                                            <path d="M168 30 H22 Q10 30 10 18 V7" stroke="#F26F21" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
                                             <path d="M3 15 L10 5 L17 15" stroke="#F26F21" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
                                         </svg>
+                                        <!-- Human / Visitor Symbol right at the start of the arrow (near Thang máy) -->
+                                        <div class="absolute left-[84.5%] top-1/2 -translate-y-1/2 flex items-center gap-0.5 text-[#005F69]">
+                                            <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="currentColor" aria-label="Người đi vào">
+                                                <circle cx="12" cy="4.5" r="2.4"/>
+                                                <path d="M13.5 8.5h-3c-1.1 0-2 .9-2 2v4.8h1.7V21h3.6v-5.7h1.7v-4.8c0-1.1-.9-2-2-2z"/>
+                                            </svg>
+                                        </div>
                                     </div>
 
                                     <!-- 7. BOTTOM-LEFT: TECH BLOCK & TOILET (X: 0-54%, Y: 79-100%) -->
