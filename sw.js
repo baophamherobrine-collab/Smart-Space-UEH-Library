@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ueh-smartspace-pwa-v4';
+const CACHE_NAME = 'ueh-smartspace-pwa-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
