@@ -117,25 +117,33 @@
             flex-shrink: 0;
         }
 
-        /* 2D Seat Map Dots (Balanced for Mobile Map Blueprint) */
+        /* 2D Seat Map Dots (Balanced proportions matching Desktop 4:3 floorplan) */
         .seat-2d {
             position: absolute;
-            width: 18px;
-            height: 18px;
+            width: 19px;
+            height: 19px;
             border-radius: 50%;
             border: 2px solid #ffffff;
-            box-shadow: 0 2px 5px rgba(0, 95, 105, 0.32);
+            box-shadow: 0 2px 5px rgba(0, 95, 105, 0.34);
             cursor: pointer;
             transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
             transform: translate(-50%, -50%);
-            z-index: 10;
+            z-index: 15;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 6px;
+            font-size: 6.2px;
             font-weight: 800;
             color: #ffffff;
-            letter-spacing: -0.2px;
+            letter-spacing: -0.25px;
+            line-height: 1;
+        }
+        @media (max-width: 375px) {
+            .seat-2d {
+                width: 17px;
+                height: 17px;
+                font-size: 5.5px;
+            }
         }
         .seat-2d::after {
             content: '';
@@ -443,25 +451,19 @@
                         </button>
                     </div>
 
-                    <!-- Live Status Summary Pills -->
-                    <div class="grid grid-cols-3 gap-2">
-                        <div class="bg-white border border-emerald-200 rounded-xl py-2 px-1.5 text-center shadow-sm">
-                            <div class="flex items-center justify-center gap-1 text-[10px] font-bold text-emerald-700">
-                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Trống
-                            </div>
-                            <p id="count-vacant" class="text-base font-black text-emerald-600 leading-tight mt-0.5">0</p>
+                    <!-- Live Status Summary Pills (Compact single-row pills matching Desktop UI) -->
+                    <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold">
+                        <div class="flex items-center justify-center gap-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 py-1.5 px-2 rounded-xl shadow-sm">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0"></span>
+                            <span>Trống: <strong id="count-vacant" class="font-black">0</strong></span>
                         </div>
-                        <div class="bg-white border border-red-200 rounded-xl py-2 px-1.5 text-center shadow-sm">
-                            <div class="flex items-center justify-center gap-1 text-[10px] font-bold text-red-700">
-                                <span class="w-2 h-2 rounded-full bg-red-500"></span> Đã ngồi
-                            </div>
-                            <p id="count-occupied" class="text-base font-black text-red-600 leading-tight mt-0.5">0</p>
+                        <div class="flex items-center justify-center gap-1.5 bg-red-50 text-red-700 border border-red-200 py-1.5 px-2 rounded-xl shadow-sm">
+                            <span class="w-2 h-2 rounded-full bg-red-500 flex-shrink-0"></span>
+                            <span>Đã ngồi: <strong id="count-occupied" class="font-black">0</strong></span>
                         </div>
-                        <div class="bg-white border border-orange-200 rounded-xl py-2 px-1.5 text-center shadow-sm">
-                            <div class="flex items-center justify-center gap-1 text-[10px] font-bold text-[#F26F21]">
-                                <span class="w-2 h-2 rounded-full bg-[#F26F21]"></span> Giữ chỗ
-                            </div>
-                            <p id="count-reserved" class="text-base font-black text-[#F26F21] leading-tight mt-0.5">0</p>
+                        <div class="flex items-center justify-center gap-1.5 bg-orange-50 text-[#F26F21] border border-orange-200 py-1.5 px-2 rounded-xl shadow-sm">
+                            <span class="w-2 h-2 rounded-full bg-[#F26F21] flex-shrink-0"></span>
+                            <span>Giữ chỗ: <strong id="count-reserved" class="font-black">0</strong></span>
                         </div>
                     </div>
 
@@ -481,14 +483,14 @@
                         </button>
                     </div>
 
-                    <!-- Interactive 2D Floor Plan Card -->
-                    <div class="bg-white rounded-2xl border border-slate-200 p-2.5 shadow-sm space-y-2">
+                    <!-- Interactive 2D Floor Plan Card (Tỉ lệ 4:3 cân đối, sạch sẽ và dễ nhìn như bản máy tính) -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-2.5 shadow-sm space-y-2.5">
                         <div class="flex items-center justify-between gap-2 px-0.5">
                             <div class="flex items-center gap-1.5 min-w-0">
                                 <span class="w-2 h-4 rounded-sm bg-[#F26F21] flex-shrink-0"></span>
                                 <div class="min-w-0">
-                                    <h2 class="text-xs font-extrabold text-[#005F69] uppercase truncate leading-none">Sơ đồ Mặt bằng Tầng 6</h2>
-                                    <p class="text-[9px] text-slate-500 font-medium mt-0.5 truncate">Nhìn từ Cổng vào đi lên · Chạm chấm xanh để đặt</p>
+                                    <h2 class="text-xs font-extrabold text-[#005F69] uppercase truncate leading-none">Sơ đồ Mặt bằng 2D — Tầng 6</h2>
+                                    <p class="text-[9.5px] text-slate-500 font-medium mt-0.5 truncate">Chạm vào chấm xanh để đặt chỗ (15 phút)</p>
                                 </div>
                             </div>
                             <button onclick="switchMobileTab('3d')" class="text-[10px] font-extrabold text-[#F26F21] bg-orange-50 border border-orange-200 px-2.5 py-1 rounded-lg whitespace-nowrap flex-shrink-0">
@@ -496,85 +498,118 @@
                             </button>
                         </div>
 
-                        <!-- 2D Blueprint Container (Hướng nhìn đồng bộ 100% với ảnh 3D, có minh họa bàn ghế) -->
-                        <div id="map-area" class="relative w-full h-[350px] bg-[#F8FAFC] rounded-xl border-2 border-[#005F69]/20 overflow-hidden select-none shadow-inner">
+                        <!-- 2D Blueprint Container (4:3 aspect ratio matches desktop blueprint cleanly on any phone width) -->
+                        <div id="map-area" class="relative w-full aspect-[4/3] min-h-[285px] bg-[#F8FAFC] rounded-xl border-2 border-[#005F69]/25 overflow-hidden select-none shadow-inner">
                             <div class="absolute inset-0 pointer-events-none">
                                 <!-- 1. TOP-LEFT: QUIET STUDY ZONE (X: 0-56%, Y: 0-47%) -->
                                 <div class="absolute top-0 left-0 w-[56%] h-[47%] bg-sky-50/95 border-r-2 border-b-2 border-slate-700 p-1.5">
                                     <div class="absolute left-0 top-6 bottom-1 w-1 bg-amber-700/70 rounded-r"></div>
                                     <div class="absolute left-1 right-1 bottom-0 h-1 bg-blue-900/75 rounded-t"></div>
                                     <div class="flex items-center justify-between gap-1 relative z-10">
-                                        <span class="text-[7.5px] font-extrabold text-[#005F69] leading-none">KHU TỰ HỌC (Q)</span>
-                                        <span class="bg-[#005F69] text-white px-1 py-0.5 rounded-full text-[5.5px] font-bold leading-none whitespace-nowrap">100% Ổ cắm</span>
+                                        <div>
+                                            <span class="text-[7.5px] font-extrabold text-[#005F69] leading-none block">KHU TỰ HỌC YÊN TĨNH</span>
+                                            <span class="text-[6px] font-semibold text-sky-700 leading-none">Q01–Q16</span>
+                                        </div>
+                                        <span class="bg-[#005F69] text-white px-1.5 py-0.5 rounded-full text-[5.5px] font-bold leading-none whitespace-nowrap">100% Ổ cắm</span>
                                     </div>
-                                    <!-- 4 Wooden Desk Pods -->
-                                    <div class="absolute left-[7%] top-[34%] w-[39%] h-[11%] bg-amber-200/90 border border-amber-700/40 rounded-sm flex items-center justify-center"><div class="w-[85%] h-[1px] bg-slate-500/60"></div></div>
-                                    <div class="absolute left-[53%] top-[34%] w-[39%] h-[11%] bg-amber-200/90 border border-amber-700/40 rounded-sm flex items-center justify-center"><div class="w-[85%] h-[1px] bg-slate-500/60"></div></div>
-                                    <div class="absolute left-[7%] top-[72%] w-[39%] h-[11%] bg-amber-200/90 border border-amber-700/40 rounded-sm flex items-center justify-center"><div class="w-[85%] h-[1px] bg-slate-500/60"></div></div>
-                                    <div class="absolute left-[53%] top-[72%] w-[39%] h-[11%] bg-amber-200/90 border border-amber-700/40 rounded-sm flex items-center justify-center"><div class="w-[85%] h-[1px] bg-slate-500/60"></div></div>
+                                    <!-- 4 Wooden Desk Pods with labels -->
+                                    <div class="absolute left-[7%] top-[34%] w-[39%] h-[12%] bg-amber-200/90 border border-amber-700/45 rounded-sm flex items-center justify-center">
+                                        <div class="w-[85%] h-[1px] bg-slate-500/60"></div>
+                                        <span class="absolute text-[5.5px] font-extrabold text-amber-900/80 bg-amber-100/90 px-0.5 rounded">Bàn 3</span>
+                                    </div>
+                                    <div class="absolute left-[53%] top-[34%] w-[39%] h-[12%] bg-amber-200/90 border border-amber-700/45 rounded-sm flex items-center justify-center">
+                                        <div class="w-[85%] h-[1px] bg-slate-500/60"></div>
+                                        <span class="absolute text-[5.5px] font-extrabold text-amber-900/80 bg-amber-100/90 px-0.5 rounded">Bàn 4</span>
+                                    </div>
+                                    <div class="absolute left-[7%] top-[72%] w-[39%] h-[12%] bg-amber-200/90 border border-amber-700/45 rounded-sm flex items-center justify-center">
+                                        <div class="w-[85%] h-[1px] bg-slate-500/60"></div>
+                                        <span class="absolute text-[5.5px] font-extrabold text-amber-900/80 bg-amber-100/90 px-0.5 rounded">Bàn 1</span>
+                                    </div>
+                                    <div class="absolute left-[53%] top-[72%] w-[39%] h-[12%] bg-amber-200/90 border border-amber-700/45 rounded-sm flex items-center justify-center">
+                                        <div class="w-[85%] h-[1px] bg-slate-500/60"></div>
+                                        <span class="absolute text-[5.5px] font-extrabold text-amber-900/80 bg-amber-100/90 px-0.5 rounded">Bàn 2</span>
+                                    </div>
                                 </div>
 
-                                <!-- 2. TOP-RIGHT: MINI AUDITORIUM & READING (X: 56-100%, Y: 0-33%) -->
+                                <!-- 2. TOP-RIGHT: MINI AUDITORIUM (X: 56-100%, Y: 0-33%) -->
                                 <div class="absolute top-0 left-[56%] w-[44%] h-[33%] bg-amber-50/90 border-b-2 border-slate-700 p-1.5">
-                                    <div class="absolute top-0 left-[12%] w-[24%] h-1 bg-emerald-600/80"></div>
+                                    <div class="absolute top-0 left-[12%] w-[24%] h-1 bg-emerald-600/80 rounded-b"></div>
+                                    <!-- Red Phone Booth cleanly placed in open gap -->
+                                    <div class="absolute top-[48%] left-[29%] w-2.5 h-2.5 bg-red-600/90 rounded-sm border border-white shadow-sm"></div>
                                     <div class="flex items-center justify-between gap-0.5 relative z-10">
-                                        <span class="text-[7px] font-extrabold text-amber-900 leading-none">KHÁN ĐÀI (A)</span>
-                                        <span class="bg-amber-600 text-white px-1 py-0.5 rounded-full text-[5.5px] font-bold leading-none">6 chỗ</span>
+                                        <div>
+                                            <span class="text-[7.5px] font-extrabold text-amber-900 leading-none block">KHÁN ĐÀI</span>
+                                            <span class="text-[6px] font-semibold text-amber-700 leading-none">A01–A06</span>
+                                        </div>
+                                        <span class="bg-amber-600 text-white px-1.5 py-0.5 rounded-full text-[5.5px] font-bold leading-none">6 chỗ</span>
                                     </div>
-                                    <div class="absolute left-[5%] top-[38%] w-[20%] h-[17%] bg-amber-200/75 border border-amber-600/40 rounded-sm"></div>
-                                    <div class="absolute left-[5%] top-[63%] w-[20%] h-[17%] bg-amber-200/75 border border-amber-600/40 rounded-sm"></div>
+                                    <div class="absolute left-[5%] top-[38%] w-[21%] h-[18%] bg-amber-200/75 border border-amber-600/40 rounded-sm flex items-center justify-center">
+                                        <span class="text-[5px] font-bold text-amber-900/70">Nhóm</span>
+                                    </div>
+                                    <div class="absolute left-[5%] top-[64%] w-[21%] h-[18%] bg-amber-200/75 border border-amber-600/40 rounded-sm flex items-center justify-center">
+                                        <span class="text-[5px] font-bold text-amber-900/70">Nhóm</span>
+                                    </div>
                                     <div class="absolute right-[3%] top-[28%] bottom-[7%] w-[58%] bg-amber-200/70 border border-amber-700/35 rounded-sm flex overflow-hidden">
                                         <div class="flex-1 border-r border-amber-600/25 bg-amber-100/60"></div>
-                                        <div class="flex-1 bg-amber-200/60"></div>
+                                        <div class="flex-1 border-r border-amber-600/25 bg-amber-200/60"></div>
+                                        <div class="w-1.5 bg-emerald-700/30"></div>
                                     </div>
                                 </div>
 
                                 <!-- 3. MIDDLE-LEFT: ASK-US-NOW RECEPTION (X: 0-56%, Y: 47-68%) -->
                                 <div class="absolute top-[47%] left-0 w-[56%] h-[21%] bg-rose-50/85 border-r-2 border-b-2 border-slate-800 p-1.5 flex flex-col justify-between">
                                     <div class="flex justify-between items-center gap-1">
-                                        <span class="text-[7px] font-extrabold text-rose-800 leading-none">QUẦY THỦ THƯ</span>
-                                        <span class="bg-blue-900 text-yellow-300 px-1 py-0.5 rounded text-[5px] font-black leading-none whitespace-nowrap">ASK-US-NOW</span>
+                                        <span class="text-[7.5px] font-extrabold text-rose-800 leading-none">QUẦY THỦ THƯ</span>
+                                        <span class="bg-blue-900 text-yellow-300 px-1 py-0.5 rounded text-[5px] font-black leading-none whitespace-nowrap">SMART LIBRARY</span>
                                     </div>
-                                    <div class="mx-auto w-[42%] h-[52%] rounded-t-full bg-blue-200/75 border-t border-x border-blue-800/35 flex items-end justify-center pb-0.5">
+                                    <div class="mx-auto w-[40%] h-[58%] rounded-t-full bg-blue-200/75 border-t border-x border-blue-800/35 flex items-end justify-center pb-0.5">
                                         <div class="w-[64%] h-[48%] rounded-t-full bg-white border border-slate-500 flex items-center justify-center">
                                             <span class="text-[5.5px] font-extrabold text-slate-600 leading-none">Quầy trực</span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <!-- 4. CENTER WALKWAY (X: 56-64%, Y: 33-68%) -->
-                                <div class="absolute top-[33%] left-[56%] w-[8%] h-[35%] bg-slate-100/95 border-r border-slate-400 flex items-center justify-center">
-                                    <span class="text-[5.5px] font-extrabold text-slate-500 uppercase [writing-mode:vertical-rl] rotate-180 leading-none">Lối đi</span>
+                                <!-- 4. CENTER WALKWAY (X: 56-64%, Y: 33-68%) — Có vạch đen ngăn cách đáy -->
+                                <div class="absolute top-[33%] left-[56%] w-[8%] h-[35%] bg-slate-100/95 border-r border-b-2 border-slate-800 flex items-center justify-center">
+                                    <div class="border-l border-dashed border-slate-400 h-[78%] absolute"></div>
+                                    <span class="relative bg-slate-100 py-0.5 text-[5.5px] font-extrabold text-slate-500 uppercase [writing-mode:vertical-rl] rotate-180 leading-none">Lối đi</span>
                                 </div>
 
-                                <!-- 5. MIDDLE-RIGHT: CONVERSATIONAL SOFA (X: 64-88%, Y: 33-68%) -->
-                                <div class="absolute top-[33%] left-[64%] w-[24%] h-[35%] bg-teal-50/90 border-l-2 border-r-2 border-b-2 border-slate-700 p-1 flex flex-col justify-between overflow-hidden">
+                                <!-- 5. MIDDLE-RIGHT: KHU VỰC SOFA (X: 64-88%, Y: 33-68%) -->
+                                <div class="absolute top-[33%] left-[64%] w-[24%] h-[35%] bg-teal-50/90 border-l-2 border-r-2 border-b-2 border-slate-800 p-1 flex flex-col justify-between overflow-hidden">
                                     <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-600/75"></div>
-                                    <span class="text-[6.5px] font-extrabold text-[#005F69] leading-tight block mt-0.5">SOFA (S)</span>
+                                    <div class="mt-0.5">
+                                        <span class="text-[6.5px] font-extrabold text-[#005F69] leading-tight block">KHU VỰC SOFA</span>
+                                        <span class="text-[5.5px] font-semibold text-teal-700 leading-none block">S01–S04</span>
+                                    </div>
+                                    <div class="absolute left-[14%] top-[33%] w-[30%] h-[21%] bg-slate-700/15 border border-slate-500/30 rounded"></div>
+                                    <div class="absolute right-[14%] top-[33%] w-[30%] h-[21%] bg-slate-700/15 border border-slate-500/30 rounded"></div>
+                                    <div class="absolute left-[14%] top-[66%] w-[30%] h-[21%] bg-slate-700/15 border border-slate-500/30 rounded"></div>
+                                    <div class="absolute right-[14%] top-[66%] w-[30%] h-[21%] bg-slate-700/15 border border-slate-500/30 rounded"></div>
                                     <div class="flex justify-around items-center pb-0.5 opacity-80">
                                         <span class="w-2 h-1.5 rounded-full bg-sky-400"></span>
                                         <span class="w-2 h-1.5 rounded-full bg-amber-400"></span>
                                         <span class="w-2 h-1.5 rounded-full bg-sky-400"></span>
                                     </div>
                                 </div>
-                                <div class="absolute top-[33%] left-[88%] w-[12%] h-[35%] bg-slate-200/45 border-b-2 border-slate-500 flex items-center justify-center">
-                                    <span class="text-[5.5px] font-bold text-slate-400 uppercase [writing-mode:vertical-rl] rotate-180">Kính</span>
-                                </div>
+                                <!-- Exterior Glass Recess (Blank, no text) -->
+                                <div class="absolute top-[33%] left-[88%] w-[12%] h-[35%] bg-slate-200/40 border-b-2 border-slate-500"></div>
 
-                                <!-- 6. LOWER-LEFT/CENTER: ENTRANCE CORRIDOR (X: 0-68%, Y: 68-79%) -->
-                                <div class="absolute top-[68%] left-0 w-[68%] h-[11%] bg-white border-b-2 border-slate-700 px-1.5 flex items-center justify-center relative">
-                                    <div class="absolute -top-0.5 left-[34%] w-10 h-1.5 bg-emerald-500 rounded-full"></div>
-                                    <span class="bg-rose-50 border border-rose-200 text-rose-700 px-2 py-0.5 rounded-full text-[7px] font-extrabold uppercase leading-none">
-                                        &uarr; Lối vào chính (Cổng từ)
-                                    </span>
+                                <!-- 6. LOWER-LEFT/CENTER: ENTRANCE CORRIDOR WITH DIRECTIONAL ARROW INTO QUẦY THỦ THƯ (X: 0-68%, Y: 68-79%) -->
+                                <div class="absolute top-[68%] left-0 w-[68%] h-[11%] bg-white border-b-2 border-slate-700 relative">
+                                    <div class="absolute -top-0.5 left-[41.2%] -translate-x-1/2 w-10 h-1.5 bg-emerald-500 rounded-full"></div>
+                                    <svg class="absolute left-[38.5%] top-[6%] w-[48%] h-[88%]" viewBox="0 0 180 40" fill="none" preserveAspectRatio="none">
+                                        <path d="M166 28 H22 Q10 28 10 16 V7" stroke="#F26F21" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M3 15 L10 5 L17 15" stroke="#F26F21" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
                                 </div>
 
                                 <!-- 7. BOTTOM-LEFT: TECH & TOILET (X: 0-54%, Y: 79-100%) -->
                                 <div class="absolute top-[79%] left-0 w-[26%] h-[21%] bg-slate-600/85 border-r-2 border-slate-700 p-1 flex items-center justify-center text-center">
-                                    <span class="text-[6.5px] font-extrabold text-white leading-tight">KỸ THUẬT</span>
+                                    <span class="text-[6.5px] font-extrabold text-white leading-tight">KHU KỸ THUẬT</span>
                                 </div>
                                 <div class="absolute top-[79%] left-[26%] w-[28%] h-[21%] bg-slate-200/95 border-r-2 border-slate-600 p-1 flex items-center justify-center text-center">
-                                    <span class="text-[7px] font-extrabold text-slate-700 leading-tight">TOILET</span>
+                                    <span class="text-[7px] font-extrabold text-slate-700 leading-tight">NHÀ VỆ SINH</span>
                                 </div>
 
                                 <!-- 8. BOTTOM-CENTER-RIGHT: ELEVATOR & STAIRS (X: 54-68%, Y: 79-100%) -->
@@ -585,14 +620,14 @@
                                     <span class="text-[6px] font-bold text-slate-700 leading-none">Thang bộ</span>
                                 </div>
 
-                                <!-- 9. BOTTOM-RIGHT: MEETING ROOM 603 (X: 68-100%, Y: 68-100%) -->
+                                <!-- 9. BOTTOM-RIGHT: MEETING ROOM (X: 68-100%, Y: 68-100%) -->
                                 <div class="absolute top-[68%] left-[68%] w-[32%] h-[32%] bg-indigo-50/95 border-l-2 border-t-2 border-slate-700 p-1">
-                                    <div class="flex items-center justify-between gap-0.5 relative z-10">
-                                        <span class="text-[6.5px] font-extrabold text-indigo-950 leading-none">PHÒNG HỌP (M)</span>
-                                        <span class="bg-[#F26F21] text-white px-1 py-0.5 rounded text-[5.5px] font-bold leading-none">603</span>
+                                    <div class="relative z-10">
+                                        <span class="text-[6.5px] font-extrabold text-indigo-950 leading-none block">PHÒNG HỌP NHÓM</span>
+                                        <span class="text-[5.5px] font-semibold text-indigo-700 leading-none">M01–M06</span>
                                     </div>
-                                    <div class="absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2 w-[36%] aspect-square rounded-full bg-amber-200/90 border border-amber-700/40 flex items-center justify-center">
-                                        <span class="text-[5.5px] font-extrabold text-amber-900/80">Bàn</span>
+                                    <div class="absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2 w-[34%] aspect-square rounded-full bg-amber-200/90 border border-amber-700/40 flex items-center justify-center">
+                                        <span class="text-[5.5px] font-extrabold text-amber-900/80 text-center leading-tight">Bàn<br>tròn</span>
                                     </div>
                                 </div>
                             </div>
@@ -601,35 +636,35 @@
                             <div id="seats-container-2d" class="absolute inset-0"></div>
                         </div>
 
-                        <!-- Beginner Quick Zone Directory (4 Zones with live vacant count) -->
+                        <!-- Beginner Quick Zone Directory (4 Zones matching Desktop labels cleanly) -->
                         <div class="grid grid-cols-2 gap-1.5 text-[10px]">
                             <button type="button" onclick="focusZone2D('Quiet Study')" class="text-left p-2 rounded-xl bg-sky-50 border border-sky-200 active:scale-95 transition">
                                 <div class="flex items-center justify-between">
-                                    <span class="font-extrabold text-[#005F69]">Khu Tự Học (Q)</span>
+                                    <span class="font-extrabold text-[#005F69]">Khu Tự Học</span>
                                     <span id="zone-vac-quiet" class="text-[9px] font-extrabold text-emerald-700 bg-white px-1.5 py-0.5 rounded border border-emerald-200">0/16</span>
                                 </div>
-                                <p class="text-[9px] text-slate-500 mt-0.5 truncate">Yên tĩnh · 100% có ổ cắm</p>
+                                <p class="text-[9px] text-slate-500 mt-0.5 truncate">Mã Q · Yên tĩnh, có ổ cắm</p>
                             </button>
                             <button type="button" onclick="focusZone2D('Mini Auditorium')" class="text-left p-2 rounded-xl bg-amber-50 border border-amber-200 active:scale-95 transition">
                                 <div class="flex items-center justify-between">
-                                    <span class="font-extrabold text-amber-900">Khán Đài (A)</span>
+                                    <span class="font-extrabold text-amber-900">Khán Đài</span>
                                     <span id="zone-vac-auditorium" class="text-[9px] font-extrabold text-emerald-700 bg-white px-1.5 py-0.5 rounded border border-emerald-200">0/6</span>
                                 </div>
-                                <p class="text-[9px] text-slate-500 mt-0.5 truncate">Bậc gỗ đọc sách tự do</p>
+                                <p class="text-[9px] text-slate-500 mt-0.5 truncate">Mã A · Bậc thang tự do</p>
                             </button>
                             <button type="button" onclick="focusZone2D('Conversational Sofa')" class="text-left p-2 rounded-xl bg-teal-50 border border-teal-200 active:scale-95 transition">
                                 <div class="flex items-center justify-between">
-                                    <span class="font-extrabold text-[#005F69]">Sofa Thảo Luận (S)</span>
+                                    <span class="font-extrabold text-[#005F69]">Khu vực Sofa</span>
                                     <span id="zone-vac-sofa" class="text-[9px] font-extrabold text-emerald-700 bg-white px-1.5 py-0.5 rounded border border-emerald-200">0/4</span>
                                 </div>
-                                <p class="text-[9px] text-slate-500 mt-0.5 truncate">Ghế mềm trao đổi nhóm</p>
+                                <p class="text-[9px] text-slate-500 mt-0.5 truncate">Mã S · Sofa</p>
                             </button>
                             <button type="button" onclick="focusZone2D('Meeting Room')" class="text-left p-2 rounded-xl bg-indigo-50 border border-indigo-200 active:scale-95 transition">
                                 <div class="flex items-center justify-between">
-                                    <span class="font-extrabold text-indigo-900">Phòng Họp 603 (M)</span>
+                                    <span class="font-extrabold text-indigo-900">Phòng Họp Nhóm</span>
                                     <span id="zone-vac-meeting" class="text-[9px] font-extrabold text-emerald-700 bg-white px-1.5 py-0.5 rounded border border-emerald-200">0/6</span>
                                 </div>
-                                <p class="text-[9px] text-slate-500 mt-0.5 truncate">Bàn tròn · Có ổ cắm</p>
+                                <p class="text-[9px] text-slate-500 mt-0.5 truncate">Mã M · Bàn tròn, có ổ cắm</p>
                             </button>
                         </div>
                     </div>
@@ -672,8 +707,8 @@
                                 <button onclick="changeCameraAngle('overview')" class="cam-pill bg-[#F26F21] text-white px-2.5 py-1 rounded-full text-[10px] font-extrabold whitespace-nowrap shadow">Toàn cảnh 3D</button>
                                 <button onclick="changeCameraAngle('quiet')" class="cam-pill bg-slate-900/80 text-white border border-white/20 px-2.5 py-1 rounded-full text-[10px] font-bold whitespace-nowrap">Quiet Study</button>
                                 <button onclick="changeCameraAngle('sofa')" class="cam-pill bg-slate-900/80 text-white border border-white/20 px-2.5 py-1 rounded-full text-[10px] font-bold whitespace-nowrap">Khu Sofa</button>
-                                <button onclick="changeCameraAngle('auditorium')" class="cam-pill bg-slate-900/80 text-white border border-white/20 px-2.5 py-1 rounded-full text-[10px] font-bold whitespace-nowrap">Khán đài Gỗ</button>
-                                <button onclick="changeCameraAngle('meeting')" class="cam-pill bg-slate-900/80 text-white border border-white/20 px-2.5 py-1 rounded-full text-[10px] font-bold whitespace-nowrap">Phòng Họp 603</button>
+                                <button onclick="changeCameraAngle('auditorium')" class="cam-pill bg-slate-900/80 text-white border border-white/20 px-2.5 py-1 rounded-full text-[10px] font-bold whitespace-nowrap">Khán đài</button>
+                                <button onclick="changeCameraAngle('meeting')" class="cam-pill bg-slate-900/80 text-white border border-white/20 px-2.5 py-1 rounded-full text-[10px] font-bold whitespace-nowrap">Phòng Họp Nhóm</button>
                                 <button onclick="changeCameraAngle('entrance')" class="cam-pill bg-slate-900/80 text-white border border-white/20 px-2.5 py-1 rounded-full text-[10px] font-bold whitespace-nowrap">Cửa vào &amp; Quầy</button>
                             </div>
                         </div>
